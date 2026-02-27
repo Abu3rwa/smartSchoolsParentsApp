@@ -1,0 +1,6 @@
+# Copy this file to android/key.properties for production release signing.
+# Do not commit real credentials.
+storeFile=../keystore/release.jks
+storePassword=CHANGE_ME
+keyAlias=CHANGE_ME
+keyPassword=CHANGE_ME
