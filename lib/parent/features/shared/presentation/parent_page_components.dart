@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../dashboard/data/parent_dashboard_repository.dart';
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 
 class ParentChildPickerCard extends StatelessWidget {
@@ -9,13 +10,13 @@ class ParentChildPickerCard extends StatelessWidget {
     required this.items,
     required this.selectedChildId,
     required this.onChanged,
-    this.labelText = 'Viewing child',
+    this.labelText,
   });
 
   final List<ParentDashboardChild> items;
   final String? selectedChildId;
   final ValueChanged<String?> onChanged;
-  final String labelText;
+  final String? labelText;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,7 @@ class ParentChildPickerCard extends StatelessWidget {
           value: selectedChildId,
           isExpanded: true,
           decoration: InputDecoration(
-            labelText: labelText,
+            labelText: labelText ?? context.tr('Viewing child'),
             prefixIcon: const Icon(Icons.bedroom_child_rounded),
             fillColor: theme.colorScheme.surfaceContainerHighest.withValues(
               alpha: 0.3,
@@ -189,22 +190,19 @@ class ParentPageScaffold extends StatelessWidget {
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppLayout.maxContentWidth),
-        child: Padding(
-          padding: padding,
-          child: child,
-        ),
+        child: Padding(padding: padding, child: child),
       ),
     );
   }
 }
 
 class ParentStateView extends StatelessWidget {
-  const ParentStateView.loading({super.key, this.message = 'Loading...'})
-      : type = _ParentStateType.loading,
-        title = '',
-        subtitle = '',
-        icon = Icons.hourglass_top_rounded,
-        onRetry = null;
+  const ParentStateView.loading({super.key, this.message})
+    : type = _ParentStateType.loading,
+      title = '',
+      subtitle = '',
+      icon = Icons.hourglass_top_rounded,
+      onRetry = null;
 
   const ParentStateView.error({
     super.key,
@@ -225,7 +223,7 @@ class ParentStateView extends StatelessWidget {
        onRetry = null;
 
   final _ParentStateType type;
-  final String message;
+  final String? message;
   final String title;
   final String subtitle;
   final IconData icon;
@@ -240,7 +238,7 @@ class ParentStateView extends StatelessWidget {
           children: [
             const CircularProgressIndicator(),
             const SizedBox(height: AppSpacing.sm),
-            Text(message),
+            Text(message ?? context.tr('Loading...')),
           ],
         ),
       );
@@ -254,7 +252,9 @@ class ParentStateView extends StatelessWidget {
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: AppLayout.maxStateCardWidth),
+        constraints: const BoxConstraints(
+          maxWidth: AppLayout.maxStateCardWidth,
+        ),
         child: Card(
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),
@@ -287,7 +287,7 @@ class ParentStateView extends StatelessWidget {
                   FilledButton.icon(
                     onPressed: onRetry,
                     icon: const Icon(Icons.refresh_rounded),
-                    label: const Text('Try again'),
+                    label: Text(context.tr('Try again')),
                   ),
                 ],
               ],
@@ -407,11 +407,7 @@ class ParentSectionHeader extends StatelessWidget {
 }
 
 class StatusPill extends StatelessWidget {
-  const StatusPill({
-    super.key,
-    required this.label,
-    required this.color,
-  });
+  const StatusPill({super.key, required this.label, required this.color});
 
   final String label;
   final Color color;
@@ -420,7 +416,10 @@ class StatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: 6),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: 6,
+      ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(999),

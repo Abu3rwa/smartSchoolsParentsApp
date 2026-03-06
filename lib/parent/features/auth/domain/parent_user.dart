@@ -1,3 +1,5 @@
+import '../../../config/api_config.dart';
+
 class ParentUser {
   const ParentUser({
     required this.id,
@@ -7,6 +9,7 @@ class ParentUser {
     required this.role,
     required this.schoolId,
     required this.schoolName,
+    required this.schoolLogoUrl,
   });
 
   final String id;
@@ -16,6 +19,7 @@ class ParentUser {
   final String role;
   final String schoolId;
   final String schoolName;
+  final String schoolLogoUrl;
 
   String get fullName => '$firstName $lastName'.trim();
 
@@ -37,6 +41,57 @@ class ParentUser {
       schoolName: school.isNotEmpty
           ? (school['name'] ?? '').toString()
           : (json['schoolName'] ?? '').toString(),
+      schoolLogoUrl: _resolveUrl(
+        _firstNonEmptyString(<String>[
+          _nestedString(schoolRaw, const ['settings', 'branding', 'logoUrl']),
+          _nestedString(schoolRaw, const ['settings', 'branding', 'logoUrl']),
+          _nestedString(schoolRaw, const ['branding', 'logoUrl']),
+          _nestedString(schoolRaw, const ['logoUrl']),
+          _nestedString(schoolRaw, const ['logo']),
+          (json['schoolLogoUrl'] ?? '').toString().trim(),
+          (json['schoolLogo'] ?? '').toString().trim(),
+        ]),
+      ),
     );
+  }
+
+  static String _nestedString(Object? source, List<String> path) {
+    Object? current = source;
+    for (final segment in path) {
+      if (current is Map && current.containsKey(segment)) {
+        current = current[segment];
+      } else {
+        return '';
+      }
+    }
+    return (current ?? '').toString().trim();
+  }
+
+  static String _firstNonEmptyString(List<String> values) {
+    for (final value in values) {
+      final trimmed = value.trim();
+      if (trimmed.isNotEmpty) return trimmed;
+    }
+    return '';
+  }
+
+  static String _resolveUrl(String raw) {
+    if (raw.isEmpty) return '';
+    final parsed = Uri.tryParse(raw);
+    if (parsed != null && parsed.hasScheme) return raw;
+
+    final base = Uri.parse(ApiConfig.apiBaseUrl);
+    if (parsed != null && parsed.hasAuthority) {
+      return base
+          .replace(
+            host: parsed.host,
+            port: parsed.hasPort ? parsed.port : null,
+            path: parsed.path,
+            query: parsed.query.isEmpty ? null : parsed.query,
+            fragment: parsed.fragment.isEmpty ? null : parsed.fragment,
+          )
+          .toString();
+    }
+    return base.resolve(raw).toString();
   }
 }

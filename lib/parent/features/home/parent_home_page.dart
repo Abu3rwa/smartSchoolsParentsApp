@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../localization/parent_localization.dart';
 import '../../theme/app_colors.dart';
 import '../../features/auth/application/parent_session_controller.dart';
 import '../academics/data/parent_academics_repository.dart';
@@ -36,8 +37,8 @@ class _ParentHomePageState extends State<ParentHomePage> {
     final summary = dashboard.summary;
     final selectedChild = dashboard.selectedChild;
     final firstName = (session.user?.firstName ?? '').trim().isEmpty
-        ? 'Parent'
-        : session.user!.firstName;
+        ? context.tr('Parent')
+        : session.user?.firstName ?? context.tr('Parent');
 
     if (dashboard.isLoading && summary == null) {
       return _LoadingSkeleton(theme: theme);
@@ -46,20 +47,21 @@ class _ParentHomePageState extends State<ParentHomePage> {
     if ((dashboard.error ?? '').isNotEmpty && summary == null) {
       return _StateCard(
         icon: Icons.cloud_off_rounded,
-        title: 'Could not load dashboard',
-        message: dashboard.error!,
-        actionLabel: 'Retry',
+        title: context.tr('Could not load dashboard'),
+        message: dashboard.error ?? context.tr('Not available'),
+        actionLabel: context.tr('Retry'),
         onAction: () =>
             context.read<ParentDashboardNotifier>().load(force: true),
       );
     }
 
     if (dashboard.children.isEmpty) {
-      return const _StateCard(
+      return _StateCard(
         icon: Icons.child_care_outlined,
-        title: 'No linked children',
-        message:
-            'Ask school admin to verify your parent email in student records.',
+        title: context.tr('No linked children'),
+        message: context.tr(
+          'Ask school admin to verify your parent email in student records.',
+        ),
       );
     }
 
@@ -76,7 +78,7 @@ class _ParentHomePageState extends State<ParentHomePage> {
             pinned: false,
             delegate: HomeCollapsibleHeaderDelegate(
               firstName: firstName,
-              dateLabel: _formatToday(DateTime.now()),
+              dateLabel: _formatToday(context, DateTime.now()),
               academicYear: summary?.academicYear ?? '',
               unreadAlerts: summary?.unreadNotificationsCount ?? 0,
               pendingRequests: summary?.pendingRequestsCount ?? 0,
@@ -112,32 +114,15 @@ class _ParentHomePageState extends State<ParentHomePage> {
                   HomeQuickActionsGrid(
                     actions: [
                       HomeQuickAction(
-                        icon: Icons.fact_check_rounded,
-                        label: 'Requests',
-                        color: AppColors.quickActionRequests,
-                        onTap: () => context.go('/requests'),
-                      ),
-                      HomeQuickAction(
-                        icon: Icons.notifications_rounded,
-                        label: 'Updates',
-                        color: AppColors.quickActionUpdates,
-                        onTap: () => context.go('/updates'),
-                      ),
-                      HomeQuickAction(
                         icon: Icons.calendar_month_rounded,
-                        label: 'Calendar',
+                        label: context.tr('Calendar'),
                         color: AppColors.quickActionTimetable,
                         onTap: () => context.go('/calendar'),
                       ),
-                      HomeQuickAction(
-                        icon: Icons.chat_bubble_outline_rounded,
-                        label: 'Messages',
-                        color: AppColors.quickActionMessages,
-                        onTap: () => context.go('/messages'),
-                      ),
+
                       HomeQuickAction(
                         icon: Icons.school_rounded,
-                        label: 'Academics',
+                        label: context.tr('Academics'),
                         color: AppColors.quickActionAcademics,
                         onTap: () => context.go('/academics'),
                       ),
@@ -160,7 +145,6 @@ class _ParentHomePageState extends State<ParentHomePage> {
       ),
     );
   }
-
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -188,7 +172,7 @@ class _ChildPicker extends StatelessWidget {
           value: selectedChildId,
           isExpanded: true,
           decoration: InputDecoration(
-            labelText: 'Viewing child',
+            labelText: context.tr('Viewing child'),
             prefixIcon: const Icon(Icons.bedroom_child_rounded),
             filled: true,
             fillColor: theme.colorScheme.surfaceContainerHighest.withValues(
@@ -255,9 +239,8 @@ class _StudentOverviewCard extends StatelessWidget {
 
     return Card(
       child: InkWell(
-        onTap: () => context.push(
-          '/academics?childId=${Uri.encodeComponent(child.id)}',
-        ),
+        onTap: () =>
+            context.push('/academics?childId=${Uri.encodeComponent(child.id)}'),
         borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -268,7 +251,8 @@ class _StudentOverviewCard extends StatelessWidget {
               to: range.to,
             ),
             builder: (context, snapshot) {
-              final loading = snapshot.connectionState == ConnectionState.waiting;
+              final loading =
+                  snapshot.connectionState == ConnectionState.waiting;
               final data = snapshot.data;
               final hasGrades = data != null && data.subjects.isNotEmpty;
               final overall = hasGrades ? data.overallAverage : 0.0;
@@ -278,11 +262,11 @@ class _StudentOverviewCard extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _CircularChart(
-                      label: 'Attendance',
+                      label: context.tr('Attendance'),
                       progress: attendanceProgress,
                       value: attendance != null
                           ? '${attendance.toStringAsFixed(0)}%'
-                          : 'N/A',
+                          : context.tr('Not available'),
                       color: attendance != null
                           ? AppColors.forAttendanceRate(attendance)
                           : theme.colorScheme.onSurfaceVariant,
@@ -292,11 +276,13 @@ class _StudentOverviewCard extends StatelessWidget {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _CircularChart(
-                      label: 'Overall performance',
+                      label: context.tr('Overall performance'),
                       progress: loading ? 0.0 : overallProgress,
                       value: loading
                           ? '…'
-                          : (hasGrades ? '${overall.toStringAsFixed(0)}%' : '—'),
+                          : (hasGrades
+                                ? '${overall.toStringAsFixed(0)}%'
+                                : '—'),
                       color: hasGrades
                           ? AppColors.forScoreRate(overall)
                           : theme.colorScheme.onSurfaceVariant,
@@ -446,13 +432,16 @@ class _RecentUpdatesCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Recent Updates',
+                  context.tr('Recent Updates'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
                 ),
                 const Spacer(),
-                TextButton(onPressed: onSeeAll, child: const Text('See all')),
+                TextButton(
+                  onPressed: onSeeAll,
+                  child: Text(context.tr('See all')),
+                ),
               ],
             ),
             const SizedBox(height: 4),
@@ -460,7 +449,7 @@ class _RecentUpdatesCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No recent updates for this child.',
+                  context.tr('No recent updates for this child.'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -485,7 +474,7 @@ class _AlertRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final dateLabel = alert.createdAt == null
         ? ''
-        : _formatToday(alert.createdAt!);
+        : _formatToday(context, alert.createdAt!);
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 8),
@@ -541,8 +530,8 @@ class _AlertRow extends StatelessWidget {
                             color: theme.colorScheme.primary,
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text(
-                            'New',
+                          child: Text(
+                            context.tr('New'),
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 10,
@@ -718,21 +707,6 @@ class _LoadingSkeleton extends StatelessWidget {
 // Date helper
 // ─────────────────────────────────────────────────────────────────────────────
 
-String _formatToday(DateTime date) {
-  const weekdays = <String>['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  const months = <String>[
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}, ${date.year}';
+String _formatToday(BuildContext context, DateTime date) {
+  return context.formatLongDate(date);
 }

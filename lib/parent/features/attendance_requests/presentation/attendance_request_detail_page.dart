@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
@@ -35,13 +36,13 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting &&
             snapshot.data == null) {
-          return const ParentStateView.loading(
-            message: 'Loading request details...',
+          return ParentStateView.loading(
+            message: context.tr('Loading request details...'),
           );
         }
         if (snapshot.hasError && snapshot.data == null) {
           return ParentStateView.error(
-            title: 'Could not load request',
+            title: context.tr('Could not load request'),
             subtitle: snapshot.error.toString().replaceFirst('Exception: ', ''),
             onRetry: () {
               setState(() {
@@ -54,9 +55,9 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
         }
         final detail = snapshot.data;
         if (detail == null) {
-          return const ParentStateView.empty(
-            title: 'Request not found',
-            subtitle: 'This request may have been removed.',
+          return ParentStateView.empty(
+            title: context.tr('Request not found'),
+            subtitle: context.tr('This request may have been removed.'),
           );
         }
 
@@ -75,10 +76,10 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
                 children: [
                   ParentHeroBanner(
                     title: detail.typeLabel,
-                    subtitle: 'Attendance Request Details',
+                    subtitle: context.tr('Attendance Request Details'),
                     icon: Icons.fact_check_outlined,
                     trailing: StatusPill(
-                      label: detail.status.toUpperCase(),
+                      label: _statusLabel(context, detail.status),
                       color: statusColor,
                     ),
                   ),
@@ -91,24 +92,24 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
                         children: [
                           ParentSectionHeader(
                             icon: Icons.timeline_rounded,
-                            title: 'Timeline',
-                            subtitle: 'Submission and review history',
+                            title: context.tr('Timeline'),
+                            subtitle: context.tr('Submission and review history'),
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           _timelineRow(
                             theme: theme,
-                            title: 'Submitted',
+                            title: context.tr('Submitted'),
                             value: submittedDate,
                             color: theme.colorScheme.primary,
                           ),
                           _timelineRow(
                             theme: theme,
                             title: detail.status == 'pending'
-                                ? 'Pending review'
-                                : 'Reviewed',
+                                ? context.tr('Pending review')
+                                : context.tr('Reviewed'),
                             value: reviewedDate ??
                                 (detail.status == 'pending'
-                                    ? 'Awaiting review'
+                                    ? context.tr('Awaiting review')
                                     : '-'),
                             color: detail.status == 'pending'
                                 ? AppColors.statusPending
@@ -127,29 +128,54 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
                         children: [
                           ParentSectionHeader(
                             icon: Icons.info_outline_rounded,
-                            title: 'Request Information',
-                            subtitle: 'Type, date and notes',
+                            title: context.tr('Request Information'),
+                            subtitle: context.tr('Type, date and notes'),
                           ),
                           const SizedBox(height: AppSpacing.sm),
-                          _infoRow('Request date', _iso(detail.requestDate)),
+                          _infoRow(
+                            context,
+                            context.tr('Request date'),
+                            _iso(detail.requestDate),
+                          ),
                           if (detail.startDate.trim().isNotEmpty)
-                            _infoRow('Start date', _iso(detail.startDate)),
+                            _infoRow(
+                              context,
+                              context.tr('Start date'),
+                              _iso(detail.startDate),
+                            ),
                           if (detail.endDate.trim().isNotEmpty)
-                            _infoRow('End date', _iso(detail.endDate)),
+                            _infoRow(
+                              context,
+                              context.tr('End date'),
+                              _iso(detail.endDate),
+                            ),
                           if (detail.fromTime.trim().isNotEmpty ||
                               detail.toTime.trim().isNotEmpty)
                             _infoRow(
-                              'Time',
+                              context,
+                              context.tr('Time'),
                               '${detail.fromTime} - ${detail.toTime}'.trim(),
                             ),
                           if (detail.notes.trim().isNotEmpty)
-                            _infoRow('Notes', detail.notes),
+                            _infoRow(context, context.tr('Notes'), detail.notes),
                           if (detail.reviewNote.trim().isNotEmpty)
-                            _infoRow('Review note', detail.reviewNote),
+                            _infoRow(
+                              context,
+                              context.tr('Review note'),
+                              detail.reviewNote,
+                            ),
                           if (detail.requesterName.trim().isNotEmpty)
-                            _infoRow('Requester', detail.requesterName),
+                            _infoRow(
+                              context,
+                              context.tr('Requester'),
+                              detail.requesterName,
+                            ),
                           if (detail.reviewedByName.trim().isNotEmpty)
-                            _infoRow('Reviewed by', detail.reviewedByName),
+                            _infoRow(
+                              context,
+                              context.tr('Reviewed by'),
+                              detail.reviewedByName,
+                            ),
                         ],
                       ),
                     ),
@@ -198,7 +224,7 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
     );
   }
 
-  Widget _infoRow(String label, String value) {
+  Widget _infoRow(BuildContext context, String label, String value) {
     if (value.trim().isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.xs),
@@ -226,9 +252,21 @@ class _AttendanceRequestDetailPageState extends State<AttendanceRequestDetailPag
 
   String? _date(DateTime? value) {
     if (value == null) return null;
-    final y = value.year.toString().padLeft(4, '0');
-    final m = value.month.toString().padLeft(2, '0');
-    final d = value.day.toString().padLeft(2, '0');
-    return '$y-$m-$d';
+    return context.formatYyyyMmDd(value);
+  }
+}
+
+String _statusLabel(BuildContext context, String status) {
+  switch (status.trim().toLowerCase()) {
+    case 'pending':
+      return context.tr('Pending');
+    case 'approved':
+      return context.tr('Approved');
+    case 'rejected':
+      return context.tr('Rejected');
+    case 'cancelled':
+      return context.tr('Cancelled');
+    default:
+      return status.toUpperCase();
   }
 }

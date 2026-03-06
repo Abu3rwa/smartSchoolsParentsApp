@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
 import '../data/parent_academics_repository.dart';
@@ -70,14 +71,14 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting &&
             snapshot.data == null) {
-          return const ParentStateView.loading(
-            message: 'Loading subject details...',
+          return ParentStateView.loading(
+            message: context.tr('Loading subject details...'),
           );
         }
 
         if (snapshot.hasError && snapshot.data == null) {
           return ParentStateView.error(
-            title: 'Could not load subject details',
+            title: context.tr('Could not load subject details'),
             subtitle: snapshot.error.toString().replaceFirst('Exception: ', ''),
             icon: Icons.cloud_off_rounded,
             onRetry: _refresh,
@@ -86,9 +87,9 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
 
         final data = snapshot.data;
         if (data == null || data.subjectId.trim().isEmpty) {
-          return const ParentStateView.empty(
-            title: 'No subject data',
-            subtitle: 'No assessments were found for this subject.',
+          return ParentStateView.empty(
+            title: context.tr('No subject data'),
+            subtitle: context.tr('No assessments were found for this subject.'),
             icon: Icons.menu_book_outlined,
           );
         }
@@ -180,7 +181,10 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Overall score • ${data.assessments} assessments',
+                        context.tr(
+                          'Overall score • {count} assessments',
+                          args: <String, String>{'count': '${data.assessments}'},
+                        ),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: Colors.white.withValues(alpha: 0.85),
                         ),
@@ -199,7 +203,10 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                           ),
                         ),
                         child: Text(
-                          'Method: Average percentage • Breakdown: Month • Last $_monthsWindow months',
+                          context.tr(
+                            'Method: Average percentage • Breakdown: Month • Last {months} months',
+                            args: <String, String>{'months': '$_monthsWindow'},
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: Colors.white.withValues(alpha: 0.9),
                           ),
@@ -214,7 +221,7 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                 children: [
                   Expanded(
                     child: _StatTile(
-                      label: 'Average',
+                      label: context.tr('Average'),
                       value: _formatPercent(data.overallAverage),
                       icon: Icons.insights_rounded,
                       tone: theme.colorScheme.primary,
@@ -223,7 +230,7 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatTile(
-                      label: 'Assessments',
+                      label: context.tr('Assessments'),
                       value: '${data.assessments}',
                       icon: Icons.assignment_rounded,
                       tone: theme.colorScheme.secondary,
@@ -232,7 +239,7 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatTile(
-                      label: 'Window',
+                      label: context.tr('Window'),
                       value: '${_monthsWindow}M',
                       icon: Icons.schedule_rounded,
                       tone: theme.colorScheme.tertiary,
@@ -246,7 +253,12 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                 children: [3, 6, 12]
                     .map(
                       (months) => ChoiceChip(
-                        label: Text('Last ${months}M'),
+                        label: Text(
+                          context.tr(
+                            'Last {months}M',
+                            args: <String, String>{'months': '$months'},
+                          ),
+                        ),
                         selected: _monthsWindow == months,
                         onSelected: (selected) {
                           if (!selected || _monthsWindow == months) return;
@@ -260,9 +272,9 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                     .toList(growable: false),
               ),
               const SizedBox(height: 12),
-              const ParentPageSectionHeader(
-                title: 'Assessment Categories',
-                subtitle: 'Category-wise performance',
+              ParentPageSectionHeader(
+                title: context.tr('Assessment Categories'),
+                subtitle: context.tr('Category-wise performance'),
                 icon: Icons.category_rounded,
               ),
               const SizedBox(height: 8),
@@ -271,7 +283,7 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Text(
-                      'No category scores available.',
+                      context.tr('No category scores available.'),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -295,7 +307,14 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                         ),
                       ),
                       title: Text(_titleCase(category.category)),
-                      subtitle: Text('${category.assessments} assessments'),
+                      subtitle: Text(
+                        context.tr(
+                          '{count} assessments',
+                          args: <String, String>{
+                            'count': '${category.assessments}',
+                          },
+                        ),
+                      ),
                       trailing: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -320,9 +339,9 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                   ),
                 ),
               const SizedBox(height: 12),
-              const ParentPageSectionHeader(
-                title: 'Monthly Breakdown',
-                subtitle: 'Progress by month',
+              ParentPageSectionHeader(
+                title: context.tr('Monthly Breakdown'),
+                subtitle: context.tr('Progress by month'),
                 icon: Icons.timeline_rounded,
               ),
               const SizedBox(height: 8),
@@ -331,7 +350,7 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Text(
-                      'No monthly data available.',
+                      context.tr('No monthly data available.'),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -371,7 +390,12 @@ class _SubjectAcademicDetailPageState extends State<SubjectAcademicDetailPage> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            '${month.assessments} assessments',
+                            context.tr(
+                              '{count} assessments',
+                              args: <String, String>{
+                                'count': '${month.assessments}',
+                              },
+                            ),
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                             ),

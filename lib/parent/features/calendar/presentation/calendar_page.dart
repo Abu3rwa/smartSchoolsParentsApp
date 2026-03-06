@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
@@ -42,11 +43,11 @@ class _CalendarPageState extends State<CalendarPage> {
     final upcomingEvents = notifier.upcomingEvents;
 
     if (notifier.isMonthLoading && !notifier.hasLoaded && events.isEmpty) {
-      return const ParentStateView.loading(message: 'Loading calendar...');
+      return ParentStateView.loading(message: context.tr('Loading calendar...'));
     }
     if ((notifier.error ?? '').isNotEmpty && events.isEmpty && !notifier.isMonthLoading) {
       return ParentStateView.error(
-        title: 'Could not load calendar',
+        title: context.tr('Could not load calendar'),
         subtitle: notifier.error ?? 'Unknown error',
         onRetry: notifier.refresh,
       );
@@ -59,11 +60,11 @@ class _CalendarPageState extends State<CalendarPage> {
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
             ParentHeroBanner(
-              title: 'School Calendar',
-              subtitle: 'Track monthly activities and upcoming events',
+              title: context.tr('School Calendar'),
+              subtitle: context.tr('Track monthly activities and upcoming events'),
               icon: Icons.calendar_month_rounded,
               trailing: IconButton(
-                tooltip: 'Refresh',
+                tooltip: context.tr('Refresh'),
                 onPressed: notifier.refresh,
                 icon: const Icon(Icons.refresh_rounded, color: Colors.white),
               ),
@@ -76,8 +77,8 @@ class _CalendarPageState extends State<CalendarPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ParentSectionHeader(
-                      title: 'Notifications',
-                      subtitle: 'Enable or mute calendar alerts',
+                      title: context.tr('Notifications'),
+                      subtitle: context.tr('Enable or mute calendar alerts'),
                       icon: Icons.notifications_active_outlined,
                       action: Switch(
                         value: notifier.preferences?.enabled ?? true,
@@ -95,7 +96,7 @@ class _CalendarPageState extends State<CalendarPage> {
                         final selected = notifier.category == value;
                         return ChoiceChip(
                           selected: selected,
-                          label: Text(item['label'] ?? value),
+                          label: Text(context.tr(item['label'] ?? value)),
                           onSelected: (_) => notifier.setCategory(value),
                         );
                       }).toList(growable: false),
@@ -119,7 +120,7 @@ class _CalendarPageState extends State<CalendarPage> {
                         ),
                         Expanded(
                           child: Text(
-                            _monthLabel(notifier.currentMonth),
+                            _monthLabel(context, notifier.currentMonth),
                             textAlign: TextAlign.center,
                             style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.w800,
@@ -141,7 +142,13 @@ class _CalendarPageState extends State<CalendarPage> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(
-                      '${notifier.selectedDateEvents.length} events on ${_shortDate(notifier.selectedDate)}',
+                      context.tr(
+                        '{count} events on {date}',
+                        args: <String, String>{
+                          'count': '${notifier.selectedDateEvents.length}',
+                          'date': _shortDate(context, notifier.selectedDate),
+                        },
+                      ),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -149,7 +156,7 @@ class _CalendarPageState extends State<CalendarPage> {
                     const SizedBox(height: 6),
                     if (notifier.selectedDateEvents.isEmpty)
                       Text(
-                        'No events on this date.',
+                        context.tr('No events on this date.'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -189,7 +196,7 @@ class _CalendarPageState extends State<CalendarPage> {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                _eventDateLabel(event),
+                                _eventDateLabel(context, event),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.labelSmall?.copyWith(
@@ -213,8 +220,11 @@ class _CalendarPageState extends State<CalendarPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ParentSectionHeader(
-                      title: 'Upcoming Events',
-                      subtitle: 'Next ${upcomingEvents.length} scheduled items',
+                      title: context.tr('Upcoming Events'),
+                      subtitle: context.tr(
+                        'Next {count} scheduled items',
+                        args: <String, String>{'count': '${upcomingEvents.length}'},
+                      ),
                       icon: Icons.schedule_rounded,
                     ),
                     const SizedBox(height: AppSpacing.xs),
@@ -225,7 +235,7 @@ class _CalendarPageState extends State<CalendarPage> {
                       )
                     else if (upcomingEvents.isEmpty)
                       Text(
-                        'No upcoming events right now.',
+                        context.tr('No upcoming events right now.'),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -245,7 +255,9 @@ class _CalendarPageState extends State<CalendarPage> {
                           onPressed: notifier.isUpcomingLoading ? null : notifier.loadMoreUpcoming,
                           icon: const Icon(Icons.expand_more_rounded),
                           label: Text(
-                            notifier.isUpcomingLoading ? 'Loading...' : 'Load more',
+                            notifier.isUpcomingLoading
+                                ? context.tr('Loading...')
+                                : context.tr('Load more'),
                           ),
                         ),
                       ),
@@ -285,7 +297,7 @@ class _CalendarPageState extends State<CalendarPage> {
                         border: Border.all(color: color.withValues(alpha: 0.3)),
                       ),
                       child: Text(
-                        _categoryLabel(event.category),
+                        _categoryLabel(context, event.category),
                         style: theme.textTheme.labelSmall?.copyWith(
                           color: color,
                           fontWeight: FontWeight.w700,
@@ -294,7 +306,10 @@ class _CalendarPageState extends State<CalendarPage> {
                     ),
                     const Spacer(),
                     if (event.isCancelled)
-                      const StatusPill(label: 'Cancelled', color: AppColors.statusPending),
+                      StatusPill(
+                        label: context.tr('Cancelled'),
+                        color: AppColors.statusPending,
+                      ),
                   ],
                 ),
                 const SizedBox(height: 12),
@@ -312,7 +327,7 @@ class _CalendarPageState extends State<CalendarPage> {
                 const SizedBox(height: 12),
                 _DetailRow(
                   icon: Icons.schedule_rounded,
-                  text: _eventDateLabel(event),
+                  text: _eventDateLabel(context, event),
                 ),
                 if (event.location.isNotEmpty)
                   _DetailRow(
@@ -492,7 +507,7 @@ class _WeekdayLabel extends StatelessWidget {
     final theme = Theme.of(context);
     return Expanded(
       child: Text(
-        label,
+        context.tr(label),
         textAlign: TextAlign.center,
         style: theme.textTheme.labelSmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
@@ -539,7 +554,7 @@ class _UpcomingEventCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      _categoryLabel(event.category),
+                      _categoryLabel(context, event.category),
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: color,
                         fontWeight: FontWeight.w700,
@@ -573,7 +588,10 @@ class _UpcomingEventCard extends StatelessWidget {
                 ),
               ],
               const SizedBox(height: 8),
-              _MetaLine(icon: Icons.schedule_rounded, text: _eventDateLabel(event)),
+              _MetaLine(
+                icon: Icons.schedule_rounded,
+                text: _eventDateLabel(context, event),
+              ),
               if (event.location.isNotEmpty)
                 _MetaLine(icon: Icons.location_on_outlined, text: event.location),
             ],
@@ -648,73 +666,42 @@ bool _isSameDate(DateTime left, DateTime right) {
   return left.year == right.year && left.month == right.month && left.day == right.day;
 }
 
-String _monthLabel(DateTime value) {
-  const monthLabels = <String>[
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-  return '${monthLabels[value.month - 1]} ${value.year}';
+String _monthLabel(BuildContext context, DateTime value) {
+  return context.formatMonthYear(value);
 }
 
-String _shortDate(DateTime value) {
-  const monthLabels = <String>[
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return '${monthLabels[value.month - 1]} ${value.day}';
+String _shortDate(BuildContext context, DateTime value) {
+  return context.formatMonthDay(value);
 }
 
-String _eventDateLabel(CalendarEventItem event) {
+String _eventDateLabel(BuildContext context, CalendarEventItem event) {
   final start = event.startAt;
   final end = event.endAt;
+  final localizations = MaterialLocalizations.of(context);
+  final startTime = localizations.formatTimeOfDay(TimeOfDay.fromDateTime(start));
+  final endTime = localizations.formatTimeOfDay(TimeOfDay.fromDateTime(end));
   if (event.allDay) {
     if (_isSameDate(start, end)) {
-      return '${_shortDate(start)}, ${start.year}';
+      return '${_shortDate(context, start)}, ${start.year}';
     }
-    return '${_shortDate(start)} - ${_shortDate(end)}, ${end.year}';
+    return '${_shortDate(context, start)} - ${_shortDate(context, end)}, ${end.year}';
   }
-  final startPeriod = start.hour >= 12 ? 'PM' : 'AM';
-  final endPeriod = end.hour >= 12 ? 'PM' : 'AM';
-  final startHour = start.hour % 12 == 0 ? 12 : start.hour % 12;
-  final endHour = end.hour % 12 == 0 ? 12 : end.hour % 12;
-  final startMinute = start.minute.toString().padLeft(2, '0');
-  final endMinute = end.minute.toString().padLeft(2, '0');
   if (_isSameDate(start, end)) {
-    return '${_shortDate(start)}, ${start.year} $startHour:$startMinute $startPeriod - $endHour:$endMinute $endPeriod';
+    return '${_shortDate(context, start)}, ${start.year} $startTime - $endTime';
   }
-  return '${_shortDate(start)} $startHour:$startMinute $startPeriod - ${_shortDate(end)} $endHour:$endMinute $endPeriod';
+  return '${_shortDate(context, start)} $startTime - ${_shortDate(context, end)} $endTime';
 }
 
-String _categoryLabel(String category) {
+String _categoryLabel(BuildContext context, String category) {
   switch (category.toUpperCase()) {
     case 'HOLIDAY':
-      return 'Holiday';
+      return context.tr('Holiday');
     case 'MEETING':
-      return 'Meeting';
+      return context.tr('Meeting');
     case 'EXAM':
-      return 'Exam';
+      return context.tr('Exam');
     default:
-      return 'Event';
+      return context.tr('Event');
   }
 }
 

@@ -1,0 +1,471 @@
+{
+  "@@locale": "en",
+  "nextgenSchool": "NextGen School",
+  "loadingNextgenSchool": "Loading NextGen School",
+  "academicStats": "Academic Stats",
+  "subjectDetails": "Subject Details",
+  "attendanceSummary": "Attendance Summary",
+  "timetable": "Timetable",
+  "childReports": "Child Reports",
+  "report": "Report",
+  "attendanceRequests": "Attendance Requests",
+  "updates": "Updates",
+  "update": "Update",
+  "schoolCalendar": "School Calendar",
+  "messages": "Messages",
+  "conversation": "Conversation",
+  "profile": "Profile",
+  "parentDashboard": "Parent Dashboard",
+  "logout": "Logout",
+  "newRequest": "New Request",
+  "dashboard": "Dashboard",
+  "requests": "Requests",
+  "settingsSaved": "Settings saved",
+  "loadingSettings": "Loading settings...",
+  "couldNotLoadSettings": "Could not load settings",
+  "preferences": "Preferences",
+  "controlNotificationsAndLanguageSettings": "Control notifications and language settings",
+  "saving": "Saving...",
+  "save": "Save",
+  "language": "Language",
+  "chooseYourPreferredAppLanguage": "Choose your preferred app language",
+  "english": "English",
+  "arabic": "Arabic",
+  "pushNotifications": "Push notifications",
+  "emailNotifications": "Email notifications",
+  "attendanceAlerts": "Attendance alerts",
+  "gradesAlerts": "Grades alerts",
+  "homeworkAlerts": "Homework alerts",
+  "reportsAlerts": "Reports alerts",
+  "saveSettings": "Save Settings",
+  "couldNotLoadChildren": "Could not load children",
+  "noChildSelected": "No child selected",
+  "chooseALinkedChildFromTheDashboardFirst": "Choose a linked child from the dashboard first.",
+  "monthlyInsightsForName": "Monthly insights for {name}",
+  "@monthlyInsightsForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "couldNotLoadAttendance": "Could not load attendance",
+  "retry": "Retry",
+  "noAttendanceData": "No attendance data",
+  "noRecordsAvailableForThisMonth": "No records available for this month.",
+  "attendanceOverview": "Attendance Overview",
+  "monthlySummaryForName": "Monthly summary for {name}",
+  "@monthlySummaryForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "breakdown": "Breakdown",
+  "presentAbsentAndLateTotals": "Present, absent and late totals",
+  "quickAccess": "Quick Access",
+  "openRelatedPagesForThisChild": "Open related pages for this child",
+  "previous": "Previous",
+  "next": "Next",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "currentMonth": "Current month",
+  "attendancePerformance": "Attendance performance",
+  "present": "Present",
+  "absent": "Absent",
+  "kLate": "Late",
+  "academics": "Academics",
+  "reports": "Reports",
+  "excellent": "Excellent",
+  "onTrack": "On Track",
+  "needsFocus": "Needs Focus",
+  "chooseALinkedChildFromDashboardFirst": "Choose a linked child from dashboard first.",
+  "viewDailyMonthlyAndAiSummariesForName": "View daily, monthly and AI summaries for {name}.",
+  "@viewDailyMonthlyAndAiSummariesForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "couldNotLoadReports": "Could not load reports",
+  "noReportsFound": "No reports found",
+  "noReportsAvailableForThisFilter": "No reports available for this filter.",
+  "availableReports": "Available Reports",
+  "countReportFound": "{count} report found",
+  "@countReportFound": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countReportsFound": "{count} reports found",
+  "@countReportsFound": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "reportType": "Report Type",
+  "filterByReportCategory": "Filter by report category",
+  "openToViewThisTypeReport": "Open to view this {type} report.",
+  "@openToViewThisTypeReport": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "kNew": "New",
+  "html": "HTML",
+  "daily": "Daily",
+  "monthly": "Monthly",
+  "ai": "AI",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "weeklyTimetable": "Weekly Timetable",
+  "classScheduleForName": "Class schedule for {name}",
+  "@classScheduleForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "weekOfDate": "Week of {date}",
+  "@weekOfDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "couldNotLoadTimetable": "Could not load timetable",
+  "noTimetableEntries": "No timetable entries",
+  "noClassPeriodsFoundForThisWeek": "No class periods found for this week.",
+  "classDetailsUnavailable": "Class details unavailable",
+  "weekOverview": "Week Overview",
+  "countPeriods": "{count} periods",
+  "@countPeriods": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dailySchedule": "Daily Schedule",
+  "classPeriodsGroupedByDay": "Class periods grouped by day",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "teachingDays": "Teaching Days",
+  "totalPeriods": "Total Periods",
+  "subject": "Subject",
+  "teacher": "Teacher",
+  "period": "Period",
+  "dayDay": "Day {day}",
+  "@dayDay": {
+    "placeholders": {
+      "day": {}
+    }
+  },
+  "loadingAttendanceRequests": "Loading attendance requests...",
+  "couldNotLoadRequests": "Could not load requests",
+  "countPendingRequests": "{count} pending requests",
+  "@countPendingRequests": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "attendanceRequests2": "Attendance requests",
+  "trackRequestDecisionsAndKeepRecordsUpdated": "Track request decisions and keep records updated",
+  "submitAbsenceLeaveAndTimeAdjustmentRequests": "Submit absence, leave, and time adjustment requests",
+  "noAttendanceRequestsYet": "No attendance requests yet",
+  "createARequestToReportAbsenceLeaveOrATimeAdjustment": "Create a request to report absence, leave, or a time adjustment.",
+  "createRequest": "Create Request",
+  "cancelRequest": "Cancel request?",
+  "thisWillCancelYourPendingAttendanceRequestThisCannotBeUndone": "This will cancel your pending attendance request. This cannot be undone.",
+  "keep": "Keep",
+  "cancelRequest2": "Cancel Request",
+  "requestCancelled": "Request cancelled",
+  "pending": "Pending",
+  "approved": "Approved",
+  "rejected": "Rejected",
+  "cancelled": "Cancelled",
+  "total": "Total",
+  "cancel": "Cancel",
+  "loadingRequestDetails": "Loading request details...",
+  "couldNotLoadRequest": "Could not load request",
+  "requestNotFound": "Request not found",
+  "thisRequestMayHaveBeenRemoved": "This request may have been removed.",
+  "attendanceRequestDetails": "Attendance Request Details",
+  "timeline": "Timeline",
+  "submissionAndReviewHistory": "Submission and review history",
+  "submitted": "Submitted",
+  "pendingReview": "Pending review",
+  "reviewed": "Reviewed",
+  "awaitingReview": "Awaiting review",
+  "requestInformation": "Request Information",
+  "typeDateAndNotes": "Type, date and notes",
+  "requestDate": "Request date",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "time": "Time",
+  "notes": "Notes",
+  "reviewNote": "Review note",
+  "requester": "Requester",
+  "reviewedBy": "Reviewed by",
+  "pleaseSelectAStartAndEndDate": "Please select a start and end date",
+  "endDateMustBeAfterStartDate": "End date must be after start date",
+  "pleaseSelectADate": "Please select a date",
+  "pleaseSelectFromAndToTime": "Please select from and to time",
+  "toTimeMustBeLaterThanFromTime": "To time must be later than from time",
+  "requestSubmittedSuccessfully": "Request submitted successfully",
+  "newAttendanceRequest": "New Attendance Request",
+  "requestsAreReviewedByYourSchoolAdministratorYouCanCancelAPendingRequestBeforeItIsProcessed": "Requests are reviewed by your school administrator. You can cancel a pending request before it is processed.",
+  "k1RequestType": "1. Request Type",
+  "chooseARequestType": "Choose a request type",
+  "requestType": "Request Type",
+  "pleaseSelectARequestType": "Please select a request type",
+  "k2Student": "2. Student",
+  "selectStudent": "Select student",
+  "student": "Student",
+  "pleaseSelectAStudent": "Please select a student",
+  "k3DateRange": "3. Date Range",
+  "k3Date": "3. Date",
+  "fromTime": "From time",
+  "toTime": "To time",
+  "k4NotesOptional": "4. Notes (optional)",
+  "describeTheReasonForThisRequestOptional": "Describe the reason for this request (optional)…",
+  "submitting": "Submitting…",
+  "submitRequest": "Submit Request",
+  "typeAndStudent": "Type & Student",
+  "dateAndNotes": "Date & Notes",
+  "review": "Review",
+  "tapToSelectADate": "Tap to select a date",
+  "selectedDate": "Selected Date",
+  "requestDate2": "Request Date",
+  "selectTime": "Select time",
+  "loadingChildren": "Loading children...",
+  "couldNotLoadAcademics": "Could not load academics",
+  "noAcademicScoresYet": "No academic scores yet",
+  "assessmentsWillAppearHereOnceTeachersPublishGrades": "Assessments will appear here once teachers publish grades.",
+  "jumpToAttendanceTimetableAndReports": "Jump to attendance, timetable and reports",
+  "attendance": "Attendance",
+  "dateRange": "Date Range",
+  "monthlyAveragePercentageWindow": "Monthly average percentage window",
+  "lastMonthsM": "Last {months}M",
+  "@lastMonthsM": {
+    "placeholders": {
+      "months": {}
+    }
+  },
+  "subjects": "Subjects",
+  "tapASubjectToOpenCategoryBreakdowns": "Tap a subject to open category breakdowns",
+  "overallAcademicAverage": "Overall Academic Average",
+  "countSubjects": "{count} subjects",
+  "@countSubjects": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "methodAveragePercentagePeriodMonth": "Method: Average percentage • Period: Month",
+  "countAssessments": "{count} assessments",
+  "@countAssessments": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "good": "Good",
+  "loadingSubjectDetails": "Loading subject details...",
+  "couldNotLoadSubjectDetails": "Could not load subject details",
+  "noSubjectData": "No subject data",
+  "noAssessmentsWereFoundForThisSubject": "No assessments were found for this subject.",
+  "overallScoreCountAssessments": "Overall score • {count} assessments",
+  "@overallScoreCountAssessments": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "methodAveragePercentageBreakdownMonthLastMonthsMonths": "Method: Average percentage • Breakdown: Month • Last {months} months",
+  "@methodAveragePercentageBreakdownMonthLastMonthsMonths": {
+    "placeholders": {
+      "months": {}
+    }
+  },
+  "average": "Average",
+  "assessments": "Assessments",
+  "window": "Window",
+  "assessmentCategories": "Assessment Categories",
+  "categoryWisePerformance": "Category-wise performance",
+  "noCategoryScoresAvailable": "No category scores available.",
+  "monthlyBreakdown": "Monthly Breakdown",
+  "progressByMonth": "Progress by month",
+  "noMonthlyDataAvailable": "No monthly data available.",
+  "couldNotLoadUpdate": "Could not load update",
+  "noUpdateFound": "No update found",
+  "thisUpdateIsUnavailableRightNow": "This update is unavailable right now.",
+  "couldNotLoadUpdates": "Could not load updates",
+  "unreadOnly": "Unread only",
+  "allTypes": "All types",
+  "couldNotLoadMessages": "Could not load messages",
+  "noConversationsYet": "No conversations yet",
+  "messagesFromTeachersAndSchoolStaffWillAppearHere": "Messages from teachers and school staff will appear here.",
+  "newMessage": "New message",
+  "couldNotLoadConversation": "Could not load conversation",
+  "typeYourReply": "Type your reply...",
+  "couldNotOpenConversationError": "Could not open conversation: {error}",
+  "@couldNotOpenConversationError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "messagesFromTeachersAndSchoolStaff": "Messages from teachers and school staff",
+  "couldNotLoadCalendar": "Could not load calendar",
+  "trackMonthlyActivitiesAndUpcomingEvents": "Track monthly activities and upcoming events",
+  "refresh": "Refresh",
+  "notifications": "Notifications",
+  "enableOrMuteCalendarAlerts": "Enable or mute calendar alerts",
+  "upcomingEvents": "Upcoming Events",
+  "nextCountScheduledItems": "Next {count} scheduled items",
+  "@nextCountScheduledItems": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "tryAgain": "Try again",
+  "profileUnavailable": "Profile unavailable",
+  "signInAgainToViewYourProfileInformation": "Sign in again to view your profile information.",
+  "parentInformation": "Parent Information",
+  "yourAccountDetails": "Your account details",
+  "fullName": "Full Name",
+  "email": "Email",
+  "school": "School",
+  "role": "Role",
+  "children": "Children",
+  "basicStudentInformation": "Basic student information",
+  "name": "Name",
+  "studentId": "Student ID",
+  "grade": "Grade",
+  "section": "Section",
+  "kClass": "Class",
+  "pendingRequests": "Pending Requests",
+  "recentUpdates": "Recent Updates",
+  "couldNotLoadDashboard": "Could not load dashboard",
+  "noLinkedChildren": "No linked children",
+  "calendar": "Calendar",
+  "overallPerformance": "Overall performance",
+  "seeAll": "See all",
+  "unread": "Unread",
+  "reviewPendingRequests": "Review pending requests",
+  "studentIndex": "Student {index}",
+  "@studentIndex": {
+    "placeholders": {
+      "index": {}
+    }
+  },
+  "studentIdId": "Student ID: {id}",
+  "@studentIdId": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "noPendingRequests": "No pending requests",
+  "countMAgo": "{count}m ago",
+  "@countMAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countHAgo": "{count}h ago",
+  "@countHAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countDAgo": "{count}d ago",
+  "@countDAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "now": "now",
+  "goodGreetName": "Good {greet}, {name}",
+  "@goodGreetName": {
+    "placeholders": {
+      "greet": {},
+      "name": {}
+    }
+  },
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "evening": "Evening",
+  "all": "All",
+  "poweredByAppname": "Powered by {appName}",
+  "@poweredByAppname": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "parent": "Parent",
+  "askSchoolAdminToVerifyYourParentEmailInStudentRecords": "Ask school admin to verify your parent email in student records.",
+  "viewingChild": "Viewing child",
+  "noRecentUpdatesForThisChild": "No recent updates for this child.",
+  "noUpdatesYet": "No updates yet",
+  "updatesFromTeachersWillAppearHere": "Updates from teachers will appear here",
+  "couldNotLoadThisUpdate": "Could not load this update.",
+  "loadingUpdate": "Loading update...",
+  "noContentAvailableForThisUpdate": "No content available for this update.",
+  "couldNotRenderHtmlContent": "Could not render HTML content.",
+  "loading": "Loading...",
+  "parentProfile": "Parent profile",
+  "notAvailable": "Not available",
+  "couldNotLoadChildInformation": "Could not load child information.",
+  "noLinkedChildrenFoundForThisAccount": "No linked children found for this account.",
+  "loadingMessages": "Loading messages...",
+  "countUnreadMessages": "{count} unread messages",
+  "@countUnreadMessages": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "allCaughtUp": "All caught up",
+  "loadingConversation": "Loading conversation...",
+  "noMessagesYet": "No messages yet",
+  "newConversation": "New Conversation",
+  "noTeachersAvailableToMessageRightNow": "No teachers available to message right now.",
+  "labelValue": "{label}: {value}",
+  "@labelValue": {
+    "placeholders": {
+      "label": {},
+      "value": {}
+    }
+  },
+  "noNewUpdatesForThisChildRightNow": "No new updates for this child right now.",
+  "justNow": "Just now",
+  "attendanceValue": "Attendance {value}%",
+  "@attendanceValue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "sectionSection": "Section {section}",
+  "@sectionSection": {
+    "placeholders": {
+      "section": {}
+    }
+  },
+  "classInformationUnavailable": "Class information unavailable",
+  "loadingCalendar": "Loading calendar...",
+  "countEventsOnDate": "{count} events on {date}",
+  "@countEventsOnDate": {
+    "placeholders": {
+      "count": {},
+      "date": {}
+    }
+  },
+  "noEventsOnThisDate": "No events on this date.",
+  "noUpcomingEventsRightNow": "No upcoming events right now.",
+  "loadMore": "Load more",
+  "holiday": "Holiday",
+  "meeting": "Meeting",
+  "exam": "Exam",
+  "event": "Event",
+  "stayConnectedToYourChildsSchoolJourney": "Stay connected to your child's school journey",
+  "parentSignIn": "Parent Sign In",
+  "accessYourChildsAttendanceUpdatesAndRequests": "Access your child's attendance, updates, and requests.",
+  "emailAddress": "Email address",
+  "emailIsRequired": "Email is required",
+  "enterAValidEmail": "Enter a valid email",
+  "password": "Password",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "passwordIsRequired": "Password is required",
+  "signingIn": "Signing in...",
+  "signIn": "Sign In",
+  "needHelpContactYourSchoolAdminForAccountSupport": "Need help? Contact your school admin for account support."
+}

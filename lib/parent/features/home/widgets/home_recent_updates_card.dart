@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../dashboard/data/parent_dashboard_repository.dart';
 
@@ -32,7 +33,7 @@ class HomeRecentUpdatesCard extends StatelessWidget {
             Row(
               children: [
                 Text(
-                  'Today',
+                  context.tr('Today'),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w800,
                   ),
@@ -41,7 +42,7 @@ class HomeRecentUpdatesCard extends StatelessWidget {
                 TextButton(
                   onPressed: onSeeAll,
                   style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
-                  child: const Text('See all'),
+                  child: Text(context.tr('See all')),
                 ),
               ],
             ),
@@ -50,7 +51,7 @@ class HomeRecentUpdatesCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 child: Text(
-                  'No new updates for this child right now.',
+                  context.tr('No new updates for this child right now.'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -125,7 +126,7 @@ class _UpdateRow extends StatelessWidget {
                 if (alert.createdAt != null) ...[
                   const SizedBox(height: 2),
                   Text(
-                    _relativeTime(alert.createdAt!),
+                    _relativeTime(context, alert.createdAt!),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -150,11 +151,21 @@ class _UpdateRow extends StatelessWidget {
   }
 }
 
-String _relativeTime(DateTime date) {
+String _relativeTime(BuildContext context, DateTime date) {
   final now = DateTime.now();
   final diff = now.difference(date);
-  if (diff.inMinutes < 1) return 'Just now';
-  if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
-  if (diff.inHours < 24) return '${diff.inHours}h ago';
-  return '${date.month}/${date.day}/${date.year}';
+  if (diff.inMinutes < 1) return context.tr('Just now');
+  if (diff.inMinutes < 60) {
+    return context.tr(
+      '{count}m ago',
+      args: <String, String>{'count': '${diff.inMinutes}'},
+    );
+  }
+  if (diff.inHours < 24) {
+    return context.tr(
+      '{count}h ago',
+      args: <String, String>{'count': '${diff.inHours}'},
+    );
+  }
+  return context.formatYyyyMmDd(date);
 }

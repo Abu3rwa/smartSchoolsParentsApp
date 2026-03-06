@@ -1,0 +1,471 @@
+{
+  "@@locale": "ar",
+  "nextgenSchool": "مدرسة الجيل القادم",
+  "loadingNextgenSchool": "جاري تحميل مدرسة الجيل القادم",
+  "academicStats": "الإحصاءات الأكاديمية",
+  "subjectDetails": "تفاصيل المادة",
+  "attendanceSummary": "ملخص الحضور",
+  "timetable": "الجدول الدراسي",
+  "childReports": "تقارير الطالب",
+  "report": "التقرير",
+  "attendanceRequests": "طلبات الحضور",
+  "updates": "التحديثات",
+  "update": "تحديث",
+  "schoolCalendar": "التقويم المدرسي",
+  "messages": "الرسائل",
+  "conversation": "المحادثة",
+  "profile": "الملف الشخصي",
+  "parentDashboard": "لوحة تحكم ولي الأمر",
+  "logout": "تسجيل الخروج",
+  "newRequest": "طلب جديد",
+  "dashboard": "الرئيسية",
+  "requests": "الطلبات",
+  "settingsSaved": "تم حفظ الإعدادات",
+  "loadingSettings": "جارٍ تحميل الإعدادات...",
+  "couldNotLoadSettings": "تعذر تحميل الإعدادات",
+  "preferences": "التفضيلات",
+  "controlNotificationsAndLanguageSettings": "تحكم في الإشعارات وإعدادات اللغة",
+  "saving": "جارٍ الحفظ...",
+  "save": "حفظ",
+  "language": "اللغة",
+  "chooseYourPreferredAppLanguage": "اختر لغة التطبيق المفضلة",
+  "english": "الإنجليزية",
+  "arabic": "العربية",
+  "pushNotifications": "إشعارات الدفع",
+  "emailNotifications": "إشعارات البريد الإلكتروني",
+  "attendanceAlerts": "تنبيهات الحضور",
+  "gradesAlerts": "تنبيهات الدرجات",
+  "homeworkAlerts": "تنبيهات الواجبات",
+  "reportsAlerts": "تنبيهات التقارير",
+  "saveSettings": "حفظ الإعدادات",
+  "couldNotLoadChildren": "تعذر تحميل الطلاب",
+  "noChildSelected": "لم يتم اختيار طالب",
+  "chooseALinkedChildFromTheDashboardFirst": "اختر طالباً مرتبطاً من لوحة التحكم أولاً.",
+  "monthlyInsightsForName": "رؤى شهرية لـ {name}",
+  "@monthlyInsightsForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "couldNotLoadAttendance": "تعذر تحميل الحضور",
+  "retry": "إعادة المحاولة",
+  "noAttendanceData": "لا توجد بيانات حضور",
+  "noRecordsAvailableForThisMonth": "لا توجد سجلات متاحة لهذا الشهر.",
+  "attendanceOverview": "نظرة عامة على الحضور",
+  "monthlySummaryForName": "ملخص شهري لـ {name}",
+  "@monthlySummaryForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "breakdown": "تفصيل",
+  "presentAbsentAndLateTotals": "إجمالي الحضور والغياب والتأخير",
+  "quickAccess": "وصول سريع",
+  "openRelatedPagesForThisChild": "افتح الصفحات المرتبطة لهذا الطالب",
+  "previous": "السابق",
+  "next": "التالي",
+  "previousMonth": "الشهر السابق",
+  "nextMonth": "الشهر التالي",
+  "currentMonth": "الشهر الحالي",
+  "attendancePerformance": "أداء الحضور",
+  "present": "حاضر",
+  "absent": "غائب",
+  "kLate": "متأخر",
+  "academics": "الأكاديميات",
+  "reports": "التقارير",
+  "excellent": "ممتاز",
+  "onTrack": "على المسار الصحيح",
+  "needsFocus": "يحتاج إلى تركيز",
+  "chooseALinkedChildFromDashboardFirst": "اختر طالباً مرتبطاً من لوحة التحكم أولاً.",
+  "viewDailyMonthlyAndAiSummariesForName": "اعرض الملخصات اليومية والشهرية والذكاء الاصطناعي لـ {name}.",
+  "@viewDailyMonthlyAndAiSummariesForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "couldNotLoadReports": "تعذر تحميل التقارير",
+  "noReportsFound": "لم يتم العثور على تقارير",
+  "noReportsAvailableForThisFilter": "لا توجد تقارير متاحة لهذا الفلتر.",
+  "availableReports": "التقارير المتاحة",
+  "countReportFound": "تم العثور على {count} تقرير",
+  "@countReportFound": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countReportsFound": "تم العثور على {count} تقارير",
+  "@countReportsFound": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "reportType": "نوع التقرير",
+  "filterByReportCategory": "تصفية حسب فئة التقرير",
+  "openToViewThisTypeReport": "افتح لعرض تقرير {type}.",
+  "@openToViewThisTypeReport": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "kNew": "جديد",
+  "html": "HTML",
+  "daily": "يومي",
+  "monthly": "شهري",
+  "ai": "ذكاء اصطناعي",
+  "today": "اليوم",
+  "yesterday": "أمس",
+  "weeklyTimetable": "الجدول الأسبوعي",
+  "classScheduleForName": "جدول الحصص لـ {name}",
+  "@classScheduleForName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "weekOfDate": "أسبوع {date}",
+  "@weekOfDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "couldNotLoadTimetable": "تعذر تحميل الجدول الدراسي",
+  "noTimetableEntries": "لا توجد حصص في الجدول",
+  "noClassPeriodsFoundForThisWeek": "لم يتم العثور على حصص لهذا الأسبوع.",
+  "classDetailsUnavailable": "تفاصيل الصف غير متاحة",
+  "weekOverview": "نظرة عامة على الأسبوع",
+  "countPeriods": "{count} حصص",
+  "@countPeriods": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "dailySchedule": "الجدول اليومي",
+  "classPeriodsGroupedByDay": "الحصص مجمعة حسب اليوم",
+  "previousWeek": "الأسبوع السابق",
+  "nextWeek": "الأسبوع التالي",
+  "teachingDays": "أيام الدراسة",
+  "totalPeriods": "إجمالي الحصص",
+  "subject": "المادة",
+  "teacher": "المعلم",
+  "period": "الحصة",
+  "dayDay": "اليوم {day}",
+  "@dayDay": {
+    "placeholders": {
+      "day": {}
+    }
+  },
+  "loadingAttendanceRequests": "جارٍ تحميل طلبات الحضور...",
+  "couldNotLoadRequests": "تعذر تحميل الطلبات",
+  "countPendingRequests": "{count} طلبات معلقة",
+  "@countPendingRequests": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "attendanceRequests2": "طلبات الحضور",
+  "trackRequestDecisionsAndKeepRecordsUpdated": "تابع قرارات الطلبات وحافظ على تحديث السجلات",
+  "submitAbsenceLeaveAndTimeAdjustmentRequests": "قدّم طلبات الغياب والإجازة وتعديل الوقت",
+  "noAttendanceRequestsYet": "لا توجد طلبات حضور بعد",
+  "createARequestToReportAbsenceLeaveOrATimeAdjustment": "أنشئ طلباً للإبلاغ عن غياب أو إجازة أو تعديل وقت.",
+  "createRequest": "إنشاء طلب",
+  "cancelRequest": "إلغاء الطلب؟",
+  "thisWillCancelYourPendingAttendanceRequestThisCannotBeUndone": "سيتم إلغاء طلب الحضور المعلق. لا يمكن التراجع عن ذلك.",
+  "keep": "إبقاء",
+  "cancelRequest2": "إلغاء الطلب",
+  "requestCancelled": "تم إلغاء الطلب",
+  "pending": "قيد الانتظار",
+  "approved": "مقبول",
+  "rejected": "مرفوض",
+  "cancelled": "ملغي",
+  "total": "الإجمالي",
+  "cancel": "إلغاء",
+  "loadingRequestDetails": "جارٍ تحميل تفاصيل الطلب...",
+  "couldNotLoadRequest": "تعذر تحميل الطلب",
+  "requestNotFound": "الطلب غير موجود",
+  "thisRequestMayHaveBeenRemoved": "قد يكون هذا الطلب قد تمت إزالته.",
+  "attendanceRequestDetails": "تفاصيل طلب الحضور",
+  "timeline": "الخط الزمني",
+  "submissionAndReviewHistory": "سجل الإرسال والمراجعة",
+  "submitted": "تم الإرسال",
+  "pendingReview": "قيد المراجعة",
+  "reviewed": "تمت المراجعة",
+  "awaitingReview": "بانتظار المراجعة",
+  "requestInformation": "معلومات الطلب",
+  "typeDateAndNotes": "النوع والتاريخ والملاحظات",
+  "requestDate": "تاريخ الطلب",
+  "startDate": "تاريخ البداية",
+  "endDate": "تاريخ النهاية",
+  "time": "الوقت",
+  "notes": "الملاحظات",
+  "reviewNote": "ملاحظة المراجعة",
+  "requester": "مقدم الطلب",
+  "reviewedBy": "تمت المراجعة بواسطة",
+  "pleaseSelectAStartAndEndDate": "يرجى اختيار تاريخ بداية ونهاية",
+  "endDateMustBeAfterStartDate": "يجب أن يكون تاريخ النهاية بعد تاريخ البداية",
+  "pleaseSelectADate": "يرجى اختيار تاريخ",
+  "pleaseSelectFromAndToTime": "يرجى اختيار وقت من وإلى",
+  "toTimeMustBeLaterThanFromTime": "يجب أن يكون وقت إلى بعد وقت من",
+  "requestSubmittedSuccessfully": "تم إرسال الطلب بنجاح",
+  "newAttendanceRequest": "طلب حضور جديد",
+  "requestsAreReviewedByYourSchoolAdministratorYouCanCancelAPendingRequestBeforeItIsProcessed": "تتم مراجعة الطلبات من قبل إدارة المدرسة. يمكنك إلغاء الطلب المعلق قبل معالجته.",
+  "k1RequestType": "1. نوع الطلب",
+  "chooseARequestType": "اختر نوع الطلب",
+  "requestType": "نوع الطلب",
+  "pleaseSelectARequestType": "يرجى اختيار نوع الطلب",
+  "k2Student": "2. الطالب",
+  "selectStudent": "اختر الطالب",
+  "student": "الطالب",
+  "pleaseSelectAStudent": "يرجى اختيار طالب",
+  "k3DateRange": "3. نطاق التاريخ",
+  "k3Date": "3. التاريخ",
+  "fromTime": "وقت البداية",
+  "toTime": "وقت النهاية",
+  "k4NotesOptional": "4. ملاحظات (اختياري)",
+  "describeTheReasonForThisRequestOptional": "اشرح سبب هذا الطلب (اختياري)…",
+  "submitting": "جارٍ الإرسال…",
+  "submitRequest": "إرسال الطلب",
+  "typeAndStudent": "النوع والطالب",
+  "dateAndNotes": "التاريخ والملاحظات",
+  "review": "المراجعة",
+  "tapToSelectADate": "اضغط لاختيار تاريخ",
+  "selectedDate": "التاريخ المختار",
+  "requestDate2": "تاريخ الطلب",
+  "selectTime": "اختر الوقت",
+  "loadingChildren": "جارٍ تحميل الطلاب...",
+  "couldNotLoadAcademics": "تعذر تحميل البيانات الأكاديمية",
+  "noAcademicScoresYet": "لا توجد درجات أكاديمية بعد",
+  "assessmentsWillAppearHereOnceTeachersPublishGrades": "ستظهر التقييمات هنا بمجرد أن ينشر المعلمون الدرجات.",
+  "jumpToAttendanceTimetableAndReports": "انتقل مباشرة إلى الحضور والجدول والتقارير",
+  "attendance": "الحضور",
+  "dateRange": "نطاق التاريخ",
+  "monthlyAveragePercentageWindow": "فترة متوسط النسبة الشهرية",
+  "lastMonthsM": "آخر {months} أشهر",
+  "@lastMonthsM": {
+    "placeholders": {
+      "months": {}
+    }
+  },
+  "subjects": "المواد",
+  "tapASubjectToOpenCategoryBreakdowns": "اضغط على مادة لفتح تفاصيل الفئات",
+  "overallAcademicAverage": "المتوسط الأكاديمي العام",
+  "countSubjects": "{count} مواد",
+  "@countSubjects": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "methodAveragePercentagePeriodMonth": "الطريقة: متوسط النسبة المئوية • الفترة: شهر",
+  "countAssessments": "{count} تقييمات",
+  "@countAssessments": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "good": "جيد",
+  "loadingSubjectDetails": "جارٍ تحميل تفاصيل المادة...",
+  "couldNotLoadSubjectDetails": "تعذر تحميل تفاصيل المادة",
+  "noSubjectData": "لا توجد بيانات للمادة",
+  "noAssessmentsWereFoundForThisSubject": "لم يتم العثور على تقييمات لهذه المادة.",
+  "overallScoreCountAssessments": "النتيجة العامة • {count} تقييمات",
+  "@overallScoreCountAssessments": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "methodAveragePercentageBreakdownMonthLastMonthsMonths": "الطريقة: متوسط النسبة • التقسيم: شهري • آخر {months} أشهر",
+  "@methodAveragePercentageBreakdownMonthLastMonthsMonths": {
+    "placeholders": {
+      "months": {}
+    }
+  },
+  "average": "المتوسط",
+  "assessments": "التقييمات",
+  "window": "الفترة",
+  "assessmentCategories": "فئات التقييم",
+  "categoryWisePerformance": "الأداء حسب الفئة",
+  "noCategoryScoresAvailable": "لا توجد درجات متاحة للفئات.",
+  "monthlyBreakdown": "التفصيل الشهري",
+  "progressByMonth": "التقدم حسب الشهر",
+  "noMonthlyDataAvailable": "لا توجد بيانات شهرية متاحة.",
+  "couldNotLoadUpdate": "تعذر تحميل التحديث",
+  "noUpdateFound": "لم يتم العثور على التحديث",
+  "thisUpdateIsUnavailableRightNow": "هذا التحديث غير متاح حالياً.",
+  "couldNotLoadUpdates": "تعذر تحميل التحديثات",
+  "unreadOnly": "غير المقروء فقط",
+  "allTypes": "كل الأنواع",
+  "couldNotLoadMessages": "تعذر تحميل الرسائل",
+  "noConversationsYet": "لا توجد محادثات بعد",
+  "messagesFromTeachersAndSchoolStaffWillAppearHere": "ستظهر هنا الرسائل من المعلمين وطاقم المدرسة.",
+  "newMessage": "رسالة جديدة",
+  "couldNotLoadConversation": "تعذر تحميل المحادثة",
+  "typeYourReply": "اكتب ردك...",
+  "couldNotOpenConversationError": "تعذر فتح المحادثة: {error}",
+  "@couldNotOpenConversationError": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "messagesFromTeachersAndSchoolStaff": "رسائل من المعلمين وطاقم المدرسة",
+  "couldNotLoadCalendar": "تعذر تحميل التقويم",
+  "trackMonthlyActivitiesAndUpcomingEvents": "تابع الأنشطة الشهرية والأحداث القادمة",
+  "refresh": "تحديث",
+  "notifications": "الإشعارات",
+  "enableOrMuteCalendarAlerts": "تفعيل أو كتم تنبيهات التقويم",
+  "upcomingEvents": "الأحداث القادمة",
+  "nextCountScheduledItems": "العناصر المجدولة التالية: {count}",
+  "@nextCountScheduledItems": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "tryAgain": "حاول مرة أخرى",
+  "profileUnavailable": "الملف الشخصي غير متاح",
+  "signInAgainToViewYourProfileInformation": "سجّل الدخول مرة أخرى لعرض معلومات ملفك الشخصي.",
+  "parentInformation": "معلومات ولي الأمر",
+  "yourAccountDetails": "تفاصيل حسابك",
+  "fullName": "الاسم الكامل",
+  "email": "البريد الإلكتروني",
+  "school": "المدرسة",
+  "role": "الدور",
+  "children": "الأبناء",
+  "basicStudentInformation": "معلومات الطالب الأساسية",
+  "name": "الاسم",
+  "studentId": "رقم الطالب",
+  "grade": "الصف",
+  "section": "الشعبة",
+  "kClass": "الفصل",
+  "pendingRequests": "الطلبات المعلقة",
+  "recentUpdates": "أحدث التحديثات",
+  "couldNotLoadDashboard": "تعذر تحميل لوحة التحكم",
+  "noLinkedChildren": "لا يوجد أبناء مرتبطون",
+  "calendar": "التقويم",
+  "overallPerformance": "الأداء العام",
+  "seeAll": "عرض الكل",
+  "unread": "غير المقروء",
+  "reviewPendingRequests": "راجع الطلبات المعلقة",
+  "studentIndex": "الطالب {index}",
+  "@studentIndex": {
+    "placeholders": {
+      "index": {}
+    }
+  },
+  "studentIdId": "رقم الطالب: {id}",
+  "@studentIdId": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "noPendingRequests": "لا توجد طلبات معلقة",
+  "countMAgo": "قبل {count} د",
+  "@countMAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countHAgo": "قبل {count} س",
+  "@countHAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "countDAgo": "قبل {count} ي",
+  "@countDAgo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "now": "الآن",
+  "goodGreetName": "{greet}، {name}",
+  "@goodGreetName": {
+    "placeholders": {
+      "greet": {},
+      "name": {}
+    }
+  },
+  "morning": "صباح الخير",
+  "afternoon": "مساء الخير",
+  "evening": "مساء الخير",
+  "all": "الكل",
+  "poweredByAppname": "مدعوم بواسطة {appName}",
+  "@poweredByAppname": {
+    "placeholders": {
+      "appName": {}
+    }
+  },
+  "parent": "ولي الأمر",
+  "askSchoolAdminToVerifyYourParentEmailInStudentRecords": "اطلب من إدارة المدرسة التحقق من بريد ولي الأمر في سجلات الطالب.",
+  "viewingChild": "عرض الطالب",
+  "noRecentUpdatesForThisChild": "لا توجد تحديثات حديثة لهذا الطالب.",
+  "noUpdatesYet": "لا توجد تحديثات بعد",
+  "updatesFromTeachersWillAppearHere": "ستظهر تحديثات المعلمين هنا",
+  "couldNotLoadThisUpdate": "تعذر تحميل هذا التحديث.",
+  "loadingUpdate": "جارٍ تحميل التحديث...",
+  "noContentAvailableForThisUpdate": "لا يوجد محتوى متاح لهذا التحديث.",
+  "couldNotRenderHtmlContent": "تعذر عرض محتوى HTML.",
+  "loading": "جارٍ التحميل...",
+  "parentProfile": "ملف ولي الأمر",
+  "notAvailable": "غير متاح",
+  "couldNotLoadChildInformation": "تعذر تحميل معلومات الطالب.",
+  "noLinkedChildrenFoundForThisAccount": "لم يتم العثور على طلاب مرتبطين بهذا الحساب.",
+  "loadingMessages": "جارٍ تحميل الرسائل...",
+  "countUnreadMessages": "{count} رسالة غير مقروءة",
+  "@countUnreadMessages": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "allCaughtUp": "تمت متابعة كل شيء",
+  "loadingConversation": "جارٍ تحميل المحادثة...",
+  "noMessagesYet": "لا توجد رسائل بعد",
+  "newConversation": "محادثة جديدة",
+  "noTeachersAvailableToMessageRightNow": "لا يوجد معلمون متاحون للمراسلة الآن.",
+  "labelValue": "{label}: {value}",
+  "@labelValue": {
+    "placeholders": {
+      "label": {},
+      "value": {}
+    }
+  },
+  "noNewUpdatesForThisChildRightNow": "لا توجد تحديثات جديدة لهذا الطالب الآن.",
+  "justNow": "الآن",
+  "attendanceValue": "الحضور {value}%",
+  "@attendanceValue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "sectionSection": "الشعبة {section}",
+  "@sectionSection": {
+    "placeholders": {
+      "section": {}
+    }
+  },
+  "classInformationUnavailable": "معلومات الصف غير متاحة",
+  "loadingCalendar": "جارٍ تحميل التقويم...",
+  "countEventsOnDate": "{count} فعاليات في {date}",
+  "@countEventsOnDate": {
+    "placeholders": {
+      "count": {},
+      "date": {}
+    }
+  },
+  "noEventsOnThisDate": "لا توجد فعاليات في هذا التاريخ.",
+  "noUpcomingEventsRightNow": "لا توجد فعاليات قادمة الآن.",
+  "loadMore": "تحميل المزيد",
+  "holiday": "عطلة",
+  "meeting": "اجتماع",
+  "exam": "اختبار",
+  "event": "فعالية",
+  "stayConnectedToYourChildsSchoolJourney": "ابقَ على اتصال برحلة طفلك المدرسية",
+  "parentSignIn": "تسجيل دخول ولي الأمر",
+  "accessYourChildsAttendanceUpdatesAndRequests": "اطّلع على حضور طفلك والتحديثات والطلبات.",
+  "emailAddress": "عنوان البريد الإلكتروني",
+  "emailIsRequired": "البريد الإلكتروني مطلوب",
+  "enterAValidEmail": "أدخل بريداً إلكترونياً صالحاً",
+  "password": "كلمة المرور",
+  "showPassword": "إظهار كلمة المرور",
+  "hidePassword": "إخفاء كلمة المرور",
+  "passwordIsRequired": "كلمة المرور مطلوبة",
+  "signingIn": "جارٍ تسجيل الدخول...",
+  "signIn": "تسجيل الدخول",
+  "needHelpContactYourSchoolAdminForAccountSupport": "تحتاج مساعدة؟ تواصل مع إدارة المدرسة لدعم الحساب."
+}

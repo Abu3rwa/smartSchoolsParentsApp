@@ -8,7 +8,6 @@ import 'firebase_options.dart';
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   // Android automatically displays the notification from the FCM `notification`
   // payload when the app is in the background — no need to show a local
-  // notification here. Doing so causes a duplicate notification to appear.
   // The local notification service is only used for foreground messages
   // (handled in ParentPushBootstrapService via FirebaseMessaging.onMessage).
 }

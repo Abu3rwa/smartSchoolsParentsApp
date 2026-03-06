@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
@@ -77,10 +78,10 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
     final selectedChildId = _resolveChildId(children, dashboard.selectedChildId);
 
     if (children.isEmpty || selectedChildId == null) {
-      return const ParentStateMessage(
+      return ParentStateMessage(
         icon: Icons.school_outlined,
-        title: 'No child selected',
-        message: 'Choose a linked child from dashboard first.',
+        title: context.tr('No child selected'),
+        message: context.tr('Choose a linked child from dashboard first.'),
       );
     }
     final selectedChild = children.firstWhere((item) => item.id == selectedChildId);
@@ -116,11 +117,19 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ParentHeroBanner(
-                    title: 'Weekly Timetable',
-                    subtitle: 'Class schedule for ${selectedChild.name}',
+                    title: context.tr('Weekly Timetable'),
+                    subtitle: context.tr(
+                      'Class schedule for {name}',
+                      args: <String, String>{'name': selectedChild.name},
+                    ),
                     icon: Icons.calendar_month_rounded,
                     trailing: StatusPill(
-                      label: 'Week of ${_toYyyyMmDd(_referenceDate)}',
+                      label: context.tr(
+                        'Week of {date}',
+                        args: <String, String>{
+                          'date': context.formatYyyyMmDd(_referenceDate),
+                        },
+                      ),
                       color: Colors.white,
                     ),
                     gradient: LinearGradient(
@@ -147,7 +156,7 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                   if (children.length > 1) const SizedBox(height: AppSpacing.md),
                   _WeekNavigatorCard(
                     childName: selectedChild.name,
-                    weekLabel: _toYyyyMmDd(_referenceDate),
+                    weekLabel: context.formatYyyyMmDd(_referenceDate),
                     onPrevious: _goToPreviousWeek,
                     onNext: _goToNextWeek,
                   ),
@@ -162,12 +171,12 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                       if (snapshot.hasError && snapshot.data == null) {
                         return ParentStateMessage(
                           icon: Icons.cloud_off_rounded,
-                          title: 'Could not load timetable',
+                          title: context.tr('Could not load timetable'),
                           message: snapshot.error.toString().replaceFirst(
                             'Exception: ',
                             '',
                           ),
-                          actionLabel: 'Retry',
+                          actionLabel: context.tr('Retry'),
                           onAction: () => setState(() {}),
                           scrollable: false,
                         );
@@ -175,10 +184,10 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
 
                       final data = snapshot.data;
                       if (data == null || data.entries.isEmpty) {
-                        return const ParentStateMessage(
+                        return ParentStateMessage(
                           icon: Icons.calendar_month_outlined,
-                          title: 'No timetable entries',
-                          message: 'No class periods found for this week.',
+                          title: context.tr('No timetable entries'),
+                          message: context.tr('No class periods found for this week.'),
                           scrollable: false,
                         );
                       }
@@ -192,7 +201,7 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                       final orderedDays = grouped.keys.toList()..sort();
                       final classInfo = data.classInfo;
                       final classLabel = classInfo == null
-                          ? 'Class details unavailable'
+                          ? context.tr('Class details unavailable')
                           : '${classInfo.name} (${classInfo.grade} ${classInfo.section})';
 
                       return Column(
@@ -200,14 +209,20 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                         children: [
                           ParentPageSectionHeader(
                             icon: Icons.insights_rounded,
-                            title: 'Week Overview',
+                            title: context.tr('Week Overview'),
                             subtitle: _weekRangeLabel(
+                              context: context,
                               start: data.weekStart,
                               end: data.weekEnd,
                               fallbackDate: _referenceDate,
                             ),
                             trailing: Text(
-                              '${data.entries.length} periods',
+                              context.tr(
+                                '{count} periods',
+                                args: <String, String>{
+                                  'count': '${data.entries.length}',
+                                },
+                              ),
                               style: theme.textTheme.labelMedium?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w700,
@@ -221,10 +236,10 @@ class _ParentTimetablePageState extends State<ParentTimetablePage> {
                             classLabel: classLabel,
                           ),
                           const SizedBox(height: AppSpacing.md),
-                          const ParentPageSectionHeader(
+                          ParentPageSectionHeader(
                             icon: Icons.view_week_outlined,
-                            title: 'Daily Schedule',
-                            subtitle: 'Class periods grouped by day',
+                            title: context.tr('Daily Schedule'),
+                            subtitle: context.tr('Class periods grouped by day'),
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           for (var i = 0; i < orderedDays.length; i++) ...[
@@ -283,7 +298,10 @@ class _WeekNavigatorCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Week of $weekLabel',
+                    context.tr(
+                      'Week of {date}',
+                      args: <String, String>{'date': weekLabel},
+                    ),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -295,7 +313,7 @@ class _WeekNavigatorCard extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: onPrevious,
                           icon: const Icon(Icons.chevron_left_rounded),
-                          label: const Text('Previous'),
+                          label: Text(context.tr('Previous')),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xs),
@@ -303,7 +321,7 @@ class _WeekNavigatorCard extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: onNext,
                           icon: const Icon(Icons.chevron_right_rounded),
-                          label: const Text('Next'),
+                          label: Text(context.tr('Next')),
                         ),
                       ),
                     ],
@@ -315,7 +333,7 @@ class _WeekNavigatorCard extends StatelessWidget {
             return Row(
               children: [
                 IconButton(
-                  tooltip: 'Previous week',
+                  tooltip: context.tr('Previous week'),
                   onPressed: onPrevious,
                   icon: const Icon(Icons.chevron_left_rounded),
                 ),
@@ -330,7 +348,10 @@ class _WeekNavigatorCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Week of $weekLabel',
+                        context.tr(
+                          'Week of {date}',
+                          args: <String, String>{'date': weekLabel},
+                        ),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
@@ -339,7 +360,7 @@ class _WeekNavigatorCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Next week',
+                  tooltip: context.tr('Next week'),
                   onPressed: onNext,
                   icon: const Icon(Icons.chevron_right_rounded),
                 ),
@@ -372,7 +393,7 @@ class _OverviewCards extends StatelessWidget {
           children: [
             Expanded(
               child: MetricCard(
-                label: 'Teaching Days',
+                label: context.tr('Teaching Days'),
                 value: '$days',
                 color: AppColors.typeAttendance,
                 icon: Icons.calendar_view_week_rounded,
@@ -381,7 +402,7 @@ class _OverviewCards extends StatelessWidget {
             const SizedBox(width: AppSpacing.xs),
             Expanded(
               child: MetricCard(
-                label: 'Total Periods',
+                label: context.tr('Total Periods'),
                 value: '$periods',
                 color: AppColors.typeReport,
                 icon: Icons.access_time_rounded,
@@ -439,7 +460,7 @@ class _DayScheduleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final dayLabel = items.isEmpty ? _dayLabel(day) : items.first.dayLabel;
+    final dayLabel = items.isEmpty ? _dayLabel(context, day) : items.first.dayLabel;
     final accent = _dayAccent(day);
 
     return Card(
@@ -469,7 +490,10 @@ class _DayScheduleCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${items.length} period${items.length == 1 ? '' : 's'}',
+                  context.tr(
+                    '{count} periods',
+                    args: <String, String>{'count': '${items.length}'},
+                  ),
                   style: theme.textTheme.labelMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w700,
@@ -503,13 +527,13 @@ class _TimetableEntryCard extends StatelessWidget {
     final theme = Theme.of(context);
     final subjectName = entry.subject?.name.trim().isNotEmpty == true
         ? entry.subject!.name
-        : 'Subject';
+        : context.tr('Subject');
     final teacherName = entry.teacher?.name.trim().isNotEmpty == true
         ? entry.teacher!.name
-        : 'Teacher';
+        : context.tr('Teacher');
     final periodName = entry.period?.name.trim().isNotEmpty == true
         ? entry.period!.name
-        : 'Period';
+        : context.tr('Period');
     final roomName = entry.room?.name.trim().isNotEmpty == true
         ? entry.room!.name
         : '';
@@ -655,52 +679,21 @@ class _TimetableLoadingState extends StatelessWidget {
 }
 
 String _weekRangeLabel({
+  required BuildContext context,
   required DateTime? start,
   required DateTime? end,
   required DateTime fallbackDate,
 }) {
   final weekStart = start ?? fallbackDate;
   final weekEnd = end ?? fallbackDate.add(const Duration(days: 6));
-  return '${_dayMonth(weekStart)} - ${_dayMonth(weekEnd)}';
+  return '${context.formatMonthDay(weekStart)} - ${context.formatMonthDay(weekEnd)}';
 }
 
-String _dayMonth(DateTime date) {
-  const months = <String>[
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return '${date.day} ${months[date.month - 1]}';
-}
-
-String _dayLabel(int day) {
-  switch (day) {
-    case 1:
-      return 'Monday';
-    case 2:
-      return 'Tuesday';
-    case 3:
-      return 'Wednesday';
-    case 4:
-      return 'Thursday';
-    case 5:
-      return 'Friday';
-    case 6:
-      return 'Saturday';
-    case 7:
-      return 'Sunday';
-    default:
-      return 'Day $day';
+String _dayLabel(BuildContext context, int day) {
+  if (day >= 1 && day <= 7) {
+    return context.formatWeekday(day);
   }
+  return context.tr('Day {day}', args: <String, String>{'day': '$day'});
 }
 
 Color _dayAccent(int day) {

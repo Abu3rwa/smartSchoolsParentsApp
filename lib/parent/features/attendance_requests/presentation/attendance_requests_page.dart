@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
@@ -69,14 +70,14 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
         .length;
 
     if (notifier.isLoading && notifier.items.isEmpty) {
-      return const ParentStateView.loading(
-        message: 'Loading attendance requests...',
+      return ParentStateView.loading(
+        message: context.tr('Loading attendance requests...'),
       );
     }
 
     if ((notifier.error ?? '').isNotEmpty && notifier.items.isEmpty) {
       return ParentStateView.error(
-        title: 'Could not load requests',
+        title: context.tr('Could not load requests'),
         subtitle: notifier.error!,
         icon: Icons.wifi_off_rounded,
         onRetry: () => context.read<AttendanceRequestsNotifier>().load(force: true),
@@ -107,14 +108,19 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
           if (index == 0) {
             return _wrapContent(ParentHeroBanner(
               title: pendingCount > 0
-                  ? '$pendingCount pending request${pendingCount == 1 ? '' : 's'}'
-                  : 'Attendance requests',
-              subtitle: 'Track request decisions and keep records updated',
+                  ? context.tr(
+                      '{count} pending requests',
+                      args: <String, String>{'count': '$pendingCount'},
+                    )
+                  : context.tr('Attendance requests'),
+              subtitle: context.tr(
+                'Track request decisions and keep records updated',
+              ),
               icon: Icons.fact_check_outlined,
               trailing: FilledButton.tonalIcon(
                 onPressed: () => context.push('/requests/new'),
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('New'),
+                label: Text(context.tr('New')),
                 style: FilledButton.styleFrom(
                   foregroundColor: Colors.white,
                   backgroundColor: Colors.white.withValues(alpha: 0.16),
@@ -170,18 +176,21 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
         padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           _wrapContent(
-            const ParentHeroBanner(
-              title: 'Attendance requests',
-              subtitle: 'Submit absence, leave, and time adjustment requests',
+            ParentHeroBanner(
+              title: context.tr('Attendance requests'),
+              subtitle: context.tr(
+                'Submit absence, leave, and time adjustment requests',
+              ),
               icon: Icons.fact_check_outlined,
             ),
           ),
           const SizedBox(height: AppSpacing.md),
           _wrapContent(
-            const ParentStateView.empty(
-              title: 'No attendance requests yet',
-              subtitle:
-                  'Create a request to report absence, leave, or a time adjustment.',
+            ParentStateView.empty(
+              title: context.tr('No attendance requests yet'),
+              subtitle: context.tr(
+                'Create a request to report absence, leave, or a time adjustment.',
+              ),
               icon: Icons.fact_check_outlined,
             ),
           ),
@@ -191,7 +200,7 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
               child: FilledButton.icon(
                 onPressed: () => context.push('/requests/new'),
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Create Request'),
+                label: Text(context.tr('Create Request')),
               ),
             ),
           ),
@@ -207,21 +216,23 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Cancel request?'),
-          content: const Text(
-            'This will cancel your pending attendance request. This cannot be undone.',
+          title: Text(context.tr('Cancel request?')),
+          content: Text(
+            context.tr(
+              'This will cancel your pending attendance request. This cannot be undone.',
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Keep'),
+              child: Text(context.tr('Keep')),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
               style: FilledButton.styleFrom(
                 backgroundColor: Theme.of(dialogContext).colorScheme.error,
               ),
-              child: const Text('Cancel Request'),
+              child: Text(context.tr('Cancel Request')),
             ),
           ],
         );
@@ -237,7 +248,7 @@ class _AttendanceRequestsPageState extends State<AttendanceRequestsPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Request cancelled')));
+      ).showSnackBar(SnackBar(content: Text(context.tr('Request cancelled'))));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -271,32 +282,32 @@ class _SummaryRow extends StatelessWidget {
       child: Row(
         children: [
           _SummaryChip(
-            label: 'Pending',
+            label: context.tr('Pending'),
             value: pending,
             color: AppColors.statusPending,
             pulse: pending > 0,
           ),
           const SizedBox(width: 8),
           _SummaryChip(
-            label: 'Approved',
+            label: context.tr('Approved'),
             value: approved,
             color: AppColors.statusApproved,
           ),
           const SizedBox(width: 8),
           _SummaryChip(
-            label: 'Rejected',
+            label: context.tr('Rejected'),
             value: rejected,
             color: AppColors.statusRejected,
           ),
           const SizedBox(width: 8),
           _SummaryChip(
-            label: 'Cancelled',
+            label: context.tr('Cancelled'),
             value: cancelled,
             color: AppColors.statusCancelled,
           ),
           const SizedBox(width: 8),
           _SummaryChip(
-            label: 'Total',
+            label: context.tr('Total'),
             value: total,
             color: AppColors.quickActionRequests,
           ),
@@ -518,7 +529,7 @@ class _RequestCard extends StatelessWidget {
                                   Icons.cancel_outlined,
                                   size: 16,
                                 ),
-                                label: const Text('Cancel'),
+                                label: Text(context.tr('Cancel')),
                                 style: TextButton.styleFrom(
                                   foregroundColor: theme.colorScheme.error,
                                   textStyle: const TextStyle(
@@ -571,7 +582,7 @@ class _StatusBadge extends StatelessWidget {
         border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Text(
-        status.toUpperCase(),
+        _statusLabel(context, status),
         style: theme.textTheme.labelSmall?.copyWith(
           color: color,
           fontWeight: FontWeight.w700,
@@ -579,5 +590,20 @@ class _StatusBadge extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+String _statusLabel(BuildContext context, String status) {
+  switch (status.trim().toLowerCase()) {
+    case 'pending':
+      return context.tr('Pending');
+    case 'approved':
+      return context.tr('Approved');
+    case 'rejected':
+      return context.tr('Rejected');
+    case 'cancelled':
+      return context.tr('Cancelled');
+    default:
+      return status.toUpperCase();
   }
 }

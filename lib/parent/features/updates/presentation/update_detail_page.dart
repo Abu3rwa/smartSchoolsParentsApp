@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
@@ -43,7 +44,7 @@ class _UpdateDetailPageState extends State<UpdateDetailPage> {
     if (loaded == null) {
       setState(() {
         _loading = false;
-        _error = 'Could not load this update.';
+        _error = context.tr('Could not load this update.');
       });
       return;
     }
@@ -76,12 +77,12 @@ class _UpdateDetailPageState extends State<UpdateDetailPage> {
     final theme = Theme.of(context);
 
     if (_loading) {
-      return const ParentStateView.loading(message: 'Loading update...');
+      return ParentStateView.loading(message: context.tr('Loading update...'));
     }
 
     if ((_error ?? '').isNotEmpty) {
       return ParentStateView.error(
-        title: 'Could not load update',
+        title: context.tr('Could not load update'),
         subtitle: _error!,
         onRetry: _load,
       );
@@ -89,9 +90,9 @@ class _UpdateDetailPageState extends State<UpdateDetailPage> {
 
     final update = _update;
     if (update == null) {
-      return const ParentStateView.empty(
-        title: 'No update found',
-        subtitle: 'This update is unavailable right now.',
+      return ParentStateView.empty(
+        title: context.tr('No update found'),
+        subtitle: context.tr('This update is unavailable right now.'),
       );
     }
 
@@ -302,7 +303,7 @@ class _ContentCard extends StatelessWidget {
           : SelectionArea(
               child: Text(
                 fallbackText.trim().isEmpty
-                    ? 'No content available for this update.'
+                    ? context.tr('No content available for this update.')
                     : fallbackText,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   height: 1.6,
@@ -388,7 +389,7 @@ class _HtmlEmailWebViewState extends State<_HtmlEmailWebView> {
   Widget build(BuildContext context) {
     if (_hasError) {
       return Text(
-        'Could not render HTML content.',
+        context.tr('Could not render HTML content.'),
         style: widget.theme.textTheme.bodyMedium?.copyWith(
           color: widget.theme.colorScheme.onSurfaceVariant,
         ),

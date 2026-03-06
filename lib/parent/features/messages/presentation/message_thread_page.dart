@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
 import '../application/parent_messages_notifier.dart';
@@ -122,12 +123,12 @@ class _MessageThreadPageState extends State<MessageThreadPage> with WidgetsBindi
     final error = notifier.threadErrorFor(widget.threadId);
 
     if (detail == null && isLoading) {
-      return const ParentStateView.loading(message: 'Loading conversation...');
+      return ParentStateView.loading(message: context.tr('Loading conversation...'));
     }
 
     if (detail == null && (error ?? '').isNotEmpty) {
       return ParentStateView.error(
-        title: 'Could not load conversation',
+        title: context.tr('Could not load conversation'),
         subtitle: error!,
         icon: Icons.chat_bubble_outline_rounded,
         onRetry: () => context.read<ParentMessagesNotifier>().loadThread(
@@ -170,7 +171,7 @@ class _MessageThreadPageState extends State<MessageThreadPage> with WidgetsBindi
           child: detail.messages.isEmpty
               ? Center(
                   child: Text(
-                    'No messages yet',
+                    context.tr('No messages yet'),
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -214,8 +215,8 @@ class _MessageThreadPageState extends State<MessageThreadPage> with WidgetsBindi
                   minLines: 1,
                   maxLines: 4,
                   textInputAction: TextInputAction.newline,
-                  decoration: const InputDecoration(
-                    hintText: 'Type your reply...',
+                  decoration: InputDecoration(
+                    hintText: context.tr('Type your reply...'),
                     isDense: true,
                   ),
                 ),

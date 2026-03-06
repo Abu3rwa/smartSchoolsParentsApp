@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../l10n/app_localizations.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/token_store.dart';
 import '../../../theme/app_colors.dart';
@@ -82,7 +83,9 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
       final data = result['data'];
       final content = data is Map ? data['content'] : null;
       final brand = content is Map ? content['brand'] : null;
-      final appName = brand is Map ? (brand['name'] ?? '').toString().trim() : '';
+      final appName = brand is Map
+          ? (brand['name'] ?? '').toString().trim()
+          : '';
       if (!mounted || appName.isEmpty) return;
       setState(() => _appName = appName);
     } catch (_) {
@@ -93,6 +96,7 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final sessionController = context.watch<ParentSessionController>();
     final screenH = MediaQuery.sizeOf(context).height;
 
@@ -190,7 +194,8 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Stay connected to your child\'s school journey',
+                          l10n?.stayConnectedToYourChildsSchoolJourney ??
+                              'Stay connected to your child\'s school journey',
                           textAlign: TextAlign.center,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: Colors.white.withValues(alpha: 0.82),
@@ -221,14 +226,15 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Parent Sign In',
+                              l10n?.parentSignIn ?? 'Parent Sign In',
                               style: theme.textTheme.headlineSmall?.copyWith(
                                 fontWeight: FontWeight.w800,
                               ),
                             ),
                             const SizedBox(height: 6),
                             Text(
-                              'Access your child\'s attendance, updates, and requests.',
+                              l10n?.accessYourChildsAttendanceUpdatesAndRequests ??
+                                  'Access your child\'s attendance, updates, and requests.',
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -247,15 +253,22 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.next,
-                              decoration: const InputDecoration(
-                                labelText: 'Email address',
-                                prefixIcon: Icon(Icons.alternate_email_rounded),
+                              decoration: InputDecoration(
+                                labelText:
+                                    l10n?.emailAddress ?? 'Email address',
+                                prefixIcon: const Icon(
+                                  Icons.alternate_email_rounded,
+                                ),
                               ),
                               validator: (value) {
                                 final v = (value ?? '').trim();
-                                if (v.isEmpty) return 'Email is required';
+                                if (v.isEmpty) {
+                                  return l10n?.emailIsRequired ??
+                                      'Email is required';
+                                }
                                 if (!v.contains('@'))
-                                  return 'Enter a valid email';
+                                  return l10n?.enterAValidEmail ??
+                                      'Enter a valid email';
                                 return null;
                               },
                             ),
@@ -268,14 +281,14 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                               textInputAction: TextInputAction.done,
                               onFieldSubmitted: (_) => _submit(),
                               decoration: InputDecoration(
-                                labelText: 'Password',
+                                labelText: l10n?.password ?? 'Password',
                                 prefixIcon: const Icon(
                                   Icons.lock_outline_rounded,
                                 ),
                                 suffixIcon: IconButton(
                                   tooltip: _obscurePassword
-                                      ? 'Show password'
-                                      : 'Hide password',
+                                      ? (l10n?.showPassword ?? 'Show password')
+                                      : (l10n?.hidePassword ?? 'Hide password'),
                                   onPressed: () => setState(
                                     () => _obscurePassword = !_obscurePassword,
                                   ),
@@ -288,7 +301,8 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                               ),
                               validator: (value) =>
                                   (value == null || value.isEmpty)
-                                  ? 'Password is required'
+                                  ? (l10n?.passwordIsRequired ??
+                                        'Password is required')
                                   : null,
                             ),
                             const SizedBox(height: 24),
@@ -312,8 +326,8 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                                     : const Icon(Icons.login_rounded),
                                 label: Text(
                                   sessionController.isAuthLoading
-                                      ? 'Signing in…'
-                                      : 'Sign In',
+                                      ? (l10n?.signingIn ?? 'Signing in...')
+                                      : (l10n?.signIn ?? 'Sign In'),
                                 ),
                               ),
                             ),
@@ -322,7 +336,8 @@ class _ParentLoginPageState extends State<ParentLoginPage> {
                             // Help text
                             Center(
                               child: Text(
-                                'Need help? Contact your school admin for account support.',
+                                l10n?.needHelpContactYourSchoolAdminForAccountSupport ??
+                                    'Need help? Contact your school admin for account support.',
                                 textAlign: TextAlign.center,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurfaceVariant,

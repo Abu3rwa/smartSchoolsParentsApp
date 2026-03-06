@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
@@ -94,12 +95,12 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
     final children = dashboard.children;
 
     if (dashboard.isLoading && children.isEmpty) {
-      return const ParentStateView.loading(message: 'Loading children...');
+      return ParentStateView.loading(message: context.tr('Loading children...'));
     }
 
     if ((dashboard.error ?? '').isNotEmpty && children.isEmpty) {
       return ParentStateView.error(
-        title: 'Could not load children',
+        title: context.tr('Could not load children'),
         subtitle: dashboard.error!,
         icon: Icons.cloud_off_rounded,
       );
@@ -120,10 +121,10 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
     }
 
     if (children.isEmpty || selectedChildId == null) {
-      return const ParentStateView.empty(
+      return ParentStateView.empty(
         icon: Icons.school_outlined,
-        title: 'No child selected',
-        subtitle: 'Choose a linked child from the dashboard first.',
+        title: context.tr('No child selected'),
+        subtitle: context.tr('Choose a linked child from the dashboard first.'),
       );
     }
 
@@ -169,12 +170,12 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                   if (snapshot.hasError && snapshot.data == null) {
                     return ParentStateMessage(
                       icon: Icons.cloud_off_rounded,
-                      title: 'Could not load academics',
+                      title: context.tr('Could not load academics'),
                       message: snapshot.error.toString().replaceFirst(
                         'Exception: ',
                         '',
                       ),
-                      actionLabel: 'Retry',
+                      actionLabel: context.tr('Retry'),
                       onAction: () {
                         _refresh(selectedChildId);
                       },
@@ -183,11 +184,12 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
 
                   final data = snapshot.data;
                   if (data == null || data.subjects.isEmpty) {
-                    return const ParentStateMessage(
+                    return ParentStateMessage(
                       icon: Icons.bar_chart_outlined,
-                      title: 'No academic scores yet',
-                      message:
-                          'Assessments will appear here once teachers publish grades.',
+                      title: context.tr('No academic scores yet'),
+                      message: context.tr(
+                        'Assessments will appear here once teachers publish grades.',
+                      ),
                     );
                   }
 
@@ -208,10 +210,12 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                         monthsWindow: _monthsWindow,
                       ),
                       const SizedBox(height: 14),
-                      const ParentPageSectionHeader(
+                      ParentPageSectionHeader(
                         icon: Icons.bolt_rounded,
-                        title: 'Quick Access',
-                        subtitle: 'Jump to attendance, timetable and reports',
+                        title: context.tr('Quick Access'),
+                        subtitle: context.tr(
+                          'Jump to attendance, timetable and reports',
+                        ),
                       ),
                       const SizedBox(height: 8),
                       SingleChildScrollView(
@@ -220,7 +224,7 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                           children: [
                             _buildQuickActionButton(
                               context: context,
-                              label: 'Attendance',
+                              label: context.tr('Attendance'),
                               icon: Icons.fact_check_outlined,
                               backgroundColor: AppColors.quickActionAttendance,
                               onPressed: () => context.push(
@@ -230,7 +234,7 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                             const SizedBox(width: 6),
                             _buildQuickActionButton(
                               context: context,
-                              label: 'Timetable',
+                              label: context.tr('Timetable'),
                               icon: Icons.calendar_month_outlined,
                               backgroundColor: AppColors.quickActionTimetable,
                               onPressed: () => context.push(
@@ -240,7 +244,7 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                             const SizedBox(width: 6),
                             _buildQuickActionButton(
                               context: context,
-                              label: 'Reports',
+                              label: context.tr('Reports'),
                               icon: Icons.description_outlined,
                               backgroundColor: AppColors.quickActionReports,
                               onPressed: () => context.push(
@@ -251,10 +255,10 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const ParentPageSectionHeader(
+                      ParentPageSectionHeader(
                         icon: Icons.date_range_outlined,
-                        title: 'Date Range',
-                        subtitle: 'Monthly average percentage window',
+                        title: context.tr('Date Range'),
+                        subtitle: context.tr('Monthly average percentage window'),
                       ),
                       const SizedBox(height: 8),
                       Wrap(
@@ -262,7 +266,10 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                         children: [3, 6, 12]
                             .map(
                               (months) => _RangeChip(
-                                label: 'Last ${months}M',
+                                label: context.tr(
+                                  'Last {months}M',
+                                  args: <String, String>{'months': '$months'},
+                                ),
                                 selected: _monthsWindow == months,
                                 onTap: () {
                                   if (_monthsWindow == months) return;
@@ -275,10 +282,12 @@ class _ParentAcademicsPageState extends State<ParentAcademicsPage> {
                             .toList(growable: false),
                       ),
                       const SizedBox(height: 16),
-                      const ParentPageSectionHeader(
+                      ParentPageSectionHeader(
                         icon: Icons.menu_book_rounded,
-                        title: 'Subjects',
-                        subtitle: 'Tap a subject to open category breakdowns',
+                        title: context.tr('Subjects'),
+                        subtitle: context.tr(
+                          'Tap a subject to open category breakdowns',
+                        ),
                       ),
                       const SizedBox(height: 8),
                       ...data.subjects.map(
@@ -408,7 +417,7 @@ class _SummaryHeroCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Overall Academic Average',
+                  context.tr('Overall Academic Average'),
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
@@ -421,7 +430,10 @@ class _SummaryHeroCard extends StatelessWidget {
                   children: [
                     _HeroMetaPill(
                       icon: Icons.menu_book_rounded,
-                      label: '$subjectsCount subjects',
+                      label: context.tr(
+                        '{count} subjects',
+                        args: <String, String>{'count': '$subjectsCount'},
+                      ),
                       color: accent,
                     ),
                     _HeroMetaPill(
@@ -431,14 +443,17 @@ class _SummaryHeroCard extends StatelessWidget {
                     ),
                     _HeroMetaPill(
                       icon: Icons.date_range_outlined,
-                      label: 'Last ${monthsWindow}M',
+                      label: context.tr(
+                        'Last {months}M',
+                        args: <String, String>{'months': '$monthsWindow'},
+                      ),
                       color: accent,
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Method: Average percentage • Period: Month',
+                  context.tr('Method: Average percentage • Period: Month'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
@@ -570,7 +585,7 @@ class _SubjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = _scoreColor(subject.overallAverage);
-    final band = _scoreBand(subject.overallAverage);
+    final band = _scoreBand(context, subject.overallAverage);
     final normalized = (subject.overallAverage / 100).clamp(0.0, 1.0);
     return Material(
       color: Colors.transparent,
@@ -618,7 +633,12 @@ class _SubjectCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${subject.assessments} assessments',
+                          context.tr(
+                            '{count} assessments',
+                            args: <String, String>{
+                              'count': '${subject.assessments}',
+                            },
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -683,10 +703,10 @@ class _SubjectCard extends StatelessWidget {
   }
 }
 
-String _scoreBand(double value) {
-  if (value >= 90) return 'Excellent';
-  if (value >= 80) return 'Good';
-  return 'Needs Focus';
+String _scoreBand(BuildContext context, double value) {
+  if (value >= 90) return context.tr('Excellent');
+  if (value >= 80) return context.tr('Good');
+  return context.tr('Needs Focus');
 }
 
 Color _scoreColor(double value) {

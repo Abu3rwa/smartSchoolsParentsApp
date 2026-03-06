@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
@@ -24,22 +25,18 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
   static const _typeOptions = <_ReportTypeOption>[
     _ReportTypeOption(
       value: '',
-      label: 'All',
       icon: Icons.dashboard_outlined,
     ),
     _ReportTypeOption(
       value: 'daily',
-      label: 'Daily',
       icon: Icons.today_rounded,
     ),
     _ReportTypeOption(
       value: 'monthly',
-      label: 'Monthly',
       icon: Icons.calendar_month_rounded,
     ),
     _ReportTypeOption(
       value: 'ai',
-      label: 'AI',
       icon: Icons.auto_awesome_rounded,
     ),
   ];
@@ -87,10 +84,10 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
     );
 
     if (children.isEmpty || selectedChildId == null) {
-      return const ParentStateMessage(
+      return ParentStateMessage(
         icon: Icons.school_outlined,
-        title: 'No child selected',
-        message: 'Choose a linked child from dashboard first.',
+        title: context.tr('No child selected'),
+        message: context.tr('Choose a linked child from dashboard first.'),
       );
     }
     final selectedChild = children.firstWhere((item) => item.id == selectedChildId);
@@ -127,11 +124,13 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
                 children: [
                   ParentHeroBanner(
                     icon: Icons.description_outlined,
-                    title: 'Child Reports',
-                    subtitle:
-                        'View daily, monthly and AI summaries for ${selectedChild.name}.',
+                    title: context.tr('Child Reports'),
+                    subtitle: context.tr(
+                      'View daily, monthly and AI summaries for {name}.',
+                      args: <String, String>{'name': selectedChild.name},
+                    ),
                     trailing: StatusPill(
-                      label: _typeLabel(_type),
+                      label: _typeLabel(context, _type),
                       color: _colorForType(_type),
                     ),
                     gradient: LinearGradient(
@@ -177,12 +176,12 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
                       if (snapshot.hasError && snapshot.data == null) {
                         return ParentStateMessage(
                           icon: Icons.cloud_off_rounded,
-                          title: 'Could not load reports',
+                          title: context.tr('Could not load reports'),
                           message: snapshot.error.toString().replaceFirst(
                             'Exception: ',
                             '',
                           ),
-                          actionLabel: 'Retry',
+                          actionLabel: context.tr('Retry'),
                           onAction: () => setState(() {}),
                           scrollable: false,
                         );
@@ -190,10 +189,10 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
 
                       final data = snapshot.data;
                       if (data == null || data.reports.isEmpty) {
-                        return const ParentStateMessage(
+                        return ParentStateMessage(
                           icon: Icons.description_outlined,
-                          title: 'No reports found',
-                          message: 'No reports available for this filter.',
+                          title: context.tr('No reports found'),
+                          message: context.tr('No reports available for this filter.'),
                           scrollable: false,
                         );
                       }
@@ -203,11 +202,22 @@ class _ParentChildReportsPageState extends State<ParentChildReportsPage> {
                         children: [
                           ParentPageSectionHeader(
                             icon: Icons.folder_copy_outlined,
-                            title: 'Available Reports',
-                            subtitle:
-                                '${data.reports.length} report${data.reports.length == 1 ? '' : 's'} found',
+                            title: context.tr('Available Reports'),
+                            subtitle: data.reports.length == 1
+                                ? context.tr(
+                                    '{count} report found',
+                                    args: <String, String>{
+                                      'count': '${data.reports.length}',
+                                    },
+                                  )
+                                : context.tr(
+                                    '{count} reports found',
+                                    args: <String, String>{
+                                      'count': '${data.reports.length}',
+                                    },
+                                  ),
                             trailing: Text(
-                              _typeLabel(_type),
+                              _typeLabel(context, _type),
                               style: theme.textTheme.labelMedium?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                                 fontWeight: FontWeight.w700,
@@ -257,10 +267,10 @@ class _ReportTypeSelectorCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const ParentPageSectionHeader(
+            ParentPageSectionHeader(
               icon: Icons.filter_list_rounded,
-              title: 'Report Type',
-              subtitle: 'Filter by report category',
+              title: context.tr('Report Type'),
+              subtitle: context.tr('Filter by report category'),
             ),
             const SizedBox(height: AppSpacing.sm),
             Wrap(
@@ -271,7 +281,7 @@ class _ReportTypeSelectorCard extends StatelessWidget {
                     (option) => ChoiceChip(
                       selected: selectedType == option.value,
                       onSelected: (_) => onSelected(option.value),
-                      label: Text(option.label),
+                      label: Text(_typeLabel(context, option.value)),
                       avatar: Icon(option.icon, size: 18),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(999),
@@ -345,11 +355,16 @@ class _ReportListCard extends StatelessWidget {
     final theme = Theme.of(context);
     final accent = _colorForType(item.type);
     final preview = item.preview.trim().isEmpty
-        ? 'Open to view this ${_typeLabel(item.type).toLowerCase()} report.'
+        ? context.tr(
+            'Open to view this {type} report.',
+            args: <String, String>{
+              'type': _typeLabel(context, item.type).toLowerCase(),
+            },
+          )
         : item.preview.trim();
     final isUnread = !item.isRead;
-    final dateLabel = _friendlyDateLabel(item.createdAt);
-    final title = item.title.trim().isEmpty ? 'Report' : item.title.trim();
+    final dateLabel = _friendlyDateLabel(context, item.createdAt);
+    final title = item.title.trim().isEmpty ? context.tr('Report') : item.title.trim();
 
     return Material(
       color: Colors.transparent,
@@ -430,12 +445,12 @@ class _ReportListCard extends StatelessWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        StatusPill(label: _typeLabel(item.type), color: accent),
+                        StatusPill(label: _typeLabel(context, item.type), color: accent),
                         if (isUnread)
-                          StatusPill(label: 'New', color: accent),
+                          StatusPill(label: context.tr('New'), color: accent),
                         if (item.hasHtmlContent)
                           StatusPill(
-                            label: 'HTML',
+                            label: context.tr('HTML'),
                             color: theme.colorScheme.primary,
                           ),
                         if (dateLabel.isNotEmpty)
@@ -464,12 +479,10 @@ class _ReportListCard extends StatelessWidget {
 class _ReportTypeOption {
   const _ReportTypeOption({
     required this.value,
-    required this.label,
     required this.icon,
   });
 
   final String value;
-  final String label;
   final IconData icon;
 }
 
@@ -490,36 +503,36 @@ Color _colorForType(String type) {
   return AppColors.forReportType(type);
 }
 
-String _typeLabel(String type) {
+String _typeLabel(BuildContext context, String type) {
+  if (type.trim().isEmpty) {
+    return context.tr('All');
+  }
   switch (type) {
     case 'daily':
-      return 'Daily';
+      return context.tr('Daily');
     case 'monthly':
-      return 'Monthly';
+      return context.tr('Monthly');
     case 'ai':
-      return 'AI';
+      return context.tr('AI');
     default:
-      return 'Report';
+      return context.tr('Report');
   }
 }
 
-String _dateLabel(DateTime date) {
-  final y = date.year.toString().padLeft(4, '0');
-  final m = date.month.toString().padLeft(2, '0');
-  final d = date.day.toString().padLeft(2, '0');
-  return '$y-$m-$d';
+String _dateLabel(BuildContext context, DateTime date) {
+  return context.formatYyyyMmDd(date);
 }
 
-String _friendlyDateLabel(DateTime? date) {
+String _friendlyDateLabel(BuildContext context, DateTime? date) {
   if (date == null) return '';
   final local = date.toLocal();
   final today = DateTime.now();
   final currentDay = DateTime(today.year, today.month, today.day);
   final selectedDay = DateTime(local.year, local.month, local.day);
 
-  if (selectedDay == currentDay) return 'Today';
+  if (selectedDay == currentDay) return context.tr('Today');
   if (selectedDay == currentDay.subtract(const Duration(days: 1))) {
-    return 'Yesterday';
+    return context.tr('Yesterday');
   }
-  return _dateLabel(local);
+  return _dateLabel(context, local);
 }

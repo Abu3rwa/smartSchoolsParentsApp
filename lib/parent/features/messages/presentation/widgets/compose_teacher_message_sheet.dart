@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../localization/parent_localization.dart';
 import '../../application/parent_messages_notifier.dart';
 import '../../domain/parent_message.dart';
 import 'teacher_list_tile.dart';
@@ -67,7 +68,16 @@ class _ComposeTeacherMessageSheetState extends State<ComposeTeacherMessageSheet>
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open conversation: ${e.toString().replaceFirst("Exception: ", "")}')),
+        SnackBar(
+          content: Text(
+            context.tr(
+              'Could not open conversation: {error}',
+              args: <String, String>{
+                'error': e.toString().replaceFirst('Exception: ', ''),
+              },
+            ),
+          ),
+        ),
       );
     } finally {
       if (!mounted) return;
@@ -101,7 +111,7 @@ class _ComposeTeacherMessageSheetState extends State<ComposeTeacherMessageSheet>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'New Conversation',
+                    context.tr('New Conversation'),
                     style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
                   ),
                 ],
@@ -129,7 +139,7 @@ class _ComposeTeacherMessageSheetState extends State<ComposeTeacherMessageSheet>
                     OutlinedButton.icon(
                       onPressed: _loadTeachers,
                       icon: const Icon(Icons.refresh_rounded),
-                      label: const Text('Retry'),
+                      label: Text(context.tr('Retry')),
                     ),
                   ],
                 ),
@@ -138,7 +148,7 @@ class _ComposeTeacherMessageSheetState extends State<ComposeTeacherMessageSheet>
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Text(
-                  'No teachers available to message right now.',
+                  context.tr('No teachers available to message right now.'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

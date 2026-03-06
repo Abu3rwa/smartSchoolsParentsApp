@@ -56,9 +56,7 @@ class HomeStateCard extends StatelessWidget {
                 onPressed: onAction,
                 icon: const Icon(Icons.refresh_rounded),
                 label: Text(actionLabel!),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(0, 48),
-                ),
+                style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
               ),
             ],
           ],

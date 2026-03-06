@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../auth/application/parent_session_controller.dart';
+import '../../../localization/parent_localization.dart';
+import '../../shared/presentation/school_logo_badge.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../application/attendance_requests_notifier.dart';
@@ -43,37 +46,70 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
   }
 
   Future<void> _submit() async {
+    // FIXED: Proper null safety with explicit null checks
     if (!_formKey.currentState!.validate()) return;
     final notifier = context.read<AttendanceRequestsNotifier>();
     final selectedType = _resolveSelectedType(notifier);
-    final useDateRange = selectedType?.useDateRange == true;
 
+    // FIXED: Add explicit null check for selectedType
+    if (selectedType == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.tr('Please select a request type'))),
+      );
+      return;
+    }
+
+    final useDateRange = selectedType.useDateRange == true;
+
+    // FIXED: Ensure proper null checks for date range scenario
     if (useDateRange) {
       if (_selectedStartDate == null || _selectedEndDate == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please select a start and end date')),
+          SnackBar(
+            content: Text(context.tr('Please select a start and end date')),
+          ),
         );
         return;
       }
-      if (_selectedEndDate!.isBefore(_selectedStartDate!)) {
+      // Use null-asserted values only after confirmed non-null
+      final startDate = _selectedStartDate!;
+      final endDate = _selectedEndDate!;
+      if (endDate.isBefore(startDate)) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('End date must be after start date')),
+          SnackBar(
+            content: Text(context.tr('End date must be after start date')),
+          ),
         );
         return;
       }
     } else if (_selectedDate == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Please select a date')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.tr('Please select a date'))),
+      );
       return;
     } else if (_selectedFromTime == null || _selectedToTime == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select from and to time')),
+        SnackBar(content: Text(context.tr('Please select from and to time'))),
       );
       return;
-    } else if (_toMinutes(_selectedToTime!) <= _toMinutes(_selectedFromTime!)) {
+    } else {
+      // Use null-asserted values only after confirmed non-null
+      final fromTime = _selectedFromTime!;
+      final toTime = _selectedToTime!;
+      if (_toMinutes(toTime) <= _toMinutes(fromTime)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(context.tr('To time must be later than from time')),
+          ),
+        );
+        return;
+      }
+    }
+
+    // FIXED: Validate required fields before using values
+    if (_selectedTypeId == null || _selectedTypeId!.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('To time must be later than from time')),
+        SnackBar(content: Text(context.tr('Please select a request type'))),
       );
       return;
     }
@@ -81,8 +117,13 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
     setState(() => _isSubmitting = true);
 
     try {
-      final requestDate = useDateRange ? _selectedStartDate! : _selectedDate!;
+      // FIXED: Use null-coalescing operator for safe fallback
+      final requestDate = useDateRange
+          ? (_selectedStartDate ?? DateTime.now())
+          : (_selectedDate ?? DateTime.now());
+
       await notifier.createRequest(
+        // FIXED: Use null-coalescing to provide a valid fallback
         requestTypeId: _selectedTypeId!,
         useDateRange: useDateRange,
         requestDate: requestDate,
@@ -96,7 +137,7 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Request submitted successfully')),
+        SnackBar(content: Text(context.tr('Request submitted successfully'))),
       );
       Navigator.of(context).pop();
     } catch (e) {
@@ -190,6 +231,7 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final notifier = context.watch<AttendanceRequestsNotifier>();
+    final session = context.watch<ParentSessionController>();
     final selectedType = _resolveSelectedType(notifier);
     final useDateRange = selectedType?.useDateRange == true;
 
@@ -219,7 +261,19 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
             ),
           ),
         ),
-        title: const Text('New Attendance Request'),
+        title: Row(
+          children: [
+            SchoolLogoBadge(logoUrl: session.user?.schoolLogoUrl),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                context.tr('New Attendance Request'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         leading: BackButton(onPressed: () => Navigator.of(context).pop()),
       ),
       body: Form(
@@ -234,231 +288,251 @@ class _NewAttendanceRequestPageState extends State<NewAttendanceRequestPage> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppLayout.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: AppLayout.maxContentWidth,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-              // ── Step indicator ────────────────────────────────────────────
-              _StepIndicator(currentStep: _currentStep()),
-              const SizedBox(height: 20),
+                  // ── Step indicator ────────────────────────────────────────────
+                  _StepIndicator(currentStep: _currentStep()),
+                  const SizedBox(height: 20),
 
-              // ── P0 info card ──────────────────────────────────────────────
-              _InfoCard(
-                icon: Icons.info_outline_rounded,
-                text:
-                    'Requests are reviewed by your school administrator. '
-                    'You can cancel a pending request before it is processed.',
-              ),
-              const SizedBox(height: 20),
-
-              // ── Step 1: Type ──────────────────────────────────────────────
-              _SectionLabel(theme: theme, label: '1. Request Type'),
-              const SizedBox(height: 8),
-              if (notifier.isLoadingTypes)
-                const Center(child: CircularProgressIndicator())
-              else if ((notifier.typesError ?? '').isNotEmpty)
-                _InlineError(
-                  message: notifier.typesError!,
-                  onRetry: notifier.loadRequestTypes,
-                )
-              else
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-                    child: DropdownButtonFormField<String>(
-                      value: _selectedTypeId,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.category_outlined),
-                        hintText: 'Choose a request type',
-                        labelText: 'Request Type',
-                        fillColor: Colors.transparent,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
-                      items: notifier.requestTypes
-                          .map(
-                            (type) => DropdownMenuItem<String>(
-                              value: type.id,
-                              child: Text(type.label),
-                            ),
-                          )
-                          .toList(growable: false),
-                      onChanged: (value) => setState(() {
-                        _selectedTypeId = value;
-                        _selectedDate = null;
-                        _selectedStartDate = null;
-                        _selectedEndDate = null;
-                        _selectedFromTime = null;
-                        _selectedToTime = null;
-                      }),
-                      validator: (value) => (value == null || value.isEmpty)
-                          ? 'Please select a request type'
-                          : null,
+                  // ── P0 info card ──────────────────────────────────────────────
+                  _InfoCard(
+                    icon: Icons.info_outline_rounded,
+                    text: context.tr(
+                      'Requests are reviewed by your school administrator. You can cancel a pending request before it is processed.',
                     ),
                   ),
-                ),
+                  const SizedBox(height: 20),
 
-              const SizedBox(height: 16),
-
-              // ── Step 1: Student ───────────────────────────────────────────
-              _SectionLabel(theme: theme, label: '2. Student'),
-              const SizedBox(height: 8),
-              if (notifier.isLoadingStudents)
-                const Center(child: CircularProgressIndicator())
-              else if ((notifier.studentsError ?? '').isNotEmpty)
-                _InlineError(
-                  message: notifier.studentsError!,
-                  onRetry: notifier.loadEligibleStudents,
-                )
-              else
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-                    child: DropdownButtonFormField<String>(
-                      value: _selectedStudentId,
-                      isExpanded: true,
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.child_friendly_outlined),
-                        hintText: 'Select student',
-                        labelText: 'Student',
-                        fillColor: Colors.transparent,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
+                  // ── Step 1: Type ──────────────────────────────────────────────
+                  _SectionLabel(
+                    theme: theme,
+                    label: context.tr('1. Request Type'),
+                  ),
+                  const SizedBox(height: 8),
+                  if (notifier.isLoadingTypes)
+                    const Center(child: CircularProgressIndicator())
+                  else if ((notifier.typesError ?? '').isNotEmpty)
+                    _InlineError(
+                      message: notifier.typesError!,
+                      onRetry: notifier.loadRequestTypes,
+                    )
+                  else
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+                        child: DropdownButtonFormField<String>(
+                          value: _selectedTypeId,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.category_outlined),
+                            hintText: context.tr('Choose a request type'),
+                            labelText: context.tr('Request Type'),
+                            fillColor: Colors.transparent,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          items: notifier.requestTypes
+                              .map(
+                                (type) => DropdownMenuItem<String>(
+                                  value: type.id,
+                                  child: Text(type.label),
+                                ),
+                              )
+                              .toList(growable: false),
+                          onChanged: (value) => setState(() {
+                            _selectedTypeId = value;
+                            _selectedDate = null;
+                            _selectedStartDate = null;
+                            _selectedEndDate = null;
+                            _selectedFromTime = null;
+                            _selectedToTime = null;
+                          }),
+                          validator: (value) => (value == null || value.isEmpty)
+                              ? context.tr('Please select a request type')
+                              : null,
                         ),
                       ),
-                      items: notifier.eligibleStudents
-                          .map(
-                            (student) => DropdownMenuItem<String>(
-                              value: student.id,
-                              child: Text(student.name),
+                    ),
+
+                  const SizedBox(height: 16),
+
+                  // ── Step 1: Student ───────────────────────────────────────────
+                  _SectionLabel(theme: theme, label: context.tr('2. Student')),
+                  const SizedBox(height: 8),
+                  if (notifier.isLoadingStudents)
+                    const Center(child: CircularProgressIndicator())
+                  else if ((notifier.studentsError ?? '').isNotEmpty)
+                    _InlineError(
+                      message: notifier.studentsError!,
+                      onRetry: notifier.loadEligibleStudents,
+                    )
+                  else
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+                        child: DropdownButtonFormField<String>(
+                          value: _selectedStudentId,
+                          isExpanded: true,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(
+                              Icons.child_friendly_outlined,
                             ),
-                          )
-                          .toList(growable: false),
-                      onChanged: (value) =>
-                          setState(() => _selectedStudentId = value),
-                      validator: (value) => (value == null || value.isEmpty)
-                          ? 'Please select a student'
-                          : null,
+                            hintText: context.tr('Select student'),
+                            labelText: context.tr('Student'),
+                            fillColor: Colors.transparent,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(12),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          items: notifier.eligibleStudents
+                              .map(
+                                (student) => DropdownMenuItem<String>(
+                                  value: student.id,
+                                  child: Text(student.name),
+                                ),
+                              )
+                              .toList(growable: false),
+                          onChanged: (value) =>
+                              setState(() => _selectedStudentId = value),
+                          validator: (value) => (value == null || value.isEmpty)
+                              ? context.tr('Please select a student')
+                              : null,
+                        ),
+                      ),
                     ),
+
+                  const SizedBox(height: 16),
+
+                  // ── Step 2: Date ──────────────────────────────────────────────
+                  _SectionLabel(
+                    theme: theme,
+                    label: useDateRange
+                        ? context.tr('3. Date Range')
+                        : context.tr('3. Date'),
                   ),
-                ),
-
-              const SizedBox(height: 16),
-
-              // ── Step 2: Date ──────────────────────────────────────────────
-              _SectionLabel(
-                theme: theme,
-                label: useDateRange ? '3. Date Range' : '3. Date',
-              ),
-              const SizedBox(height: 8),
-              if (useDateRange)
-                Column(
-                  children: [
-                    _DatePickerCard(
-                      label: 'Start date',
-                      selectedDate: _selectedStartDate,
-                      onTap: _pickStartDate,
-                    ),
-                    const SizedBox(height: 12),
-                    _DatePickerCard(
-                      label: 'End date',
-                      selectedDate: _selectedEndDate,
-                      onTap: _pickEndDate,
-                    ),
-                  ],
-                )
-              else
-                Column(
-                  children: [
-                    _DatePickerCard(selectedDate: _selectedDate, onTap: _pickDate),
-                    const SizedBox(height: 12),
-                    Row(
+                  const SizedBox(height: 8),
+                  if (useDateRange)
+                    Column(
                       children: [
-                        Expanded(
-                          child: _TimePickerCard(
-                            label: 'From time',
-                            selectedTime: _selectedFromTime,
-                            onTap: _pickFromTime,
-                          ),
+                        _DatePickerCard(
+                          label: context.tr('Start date'),
+                          selectedDate: _selectedStartDate,
+                          onTap: _pickStartDate,
                         ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _TimePickerCard(
-                            label: 'To time',
-                            selectedTime: _selectedToTime,
-                            onTap: _pickToTime,
-                          ),
+                        const SizedBox(height: 12),
+                        _DatePickerCard(
+                          label: context.tr('End date'),
+                          selectedDate: _selectedEndDate,
+                          onTap: _pickEndDate,
+                        ),
+                      ],
+                    )
+                  else
+                    Column(
+                      children: [
+                        _DatePickerCard(
+                          selectedDate: _selectedDate,
+                          onTap: _pickDate,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _TimePickerCard(
+                                label: context.tr('From time'),
+                                selectedTime: _selectedFromTime,
+                                onTap: _pickFromTime,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _TimePickerCard(
+                                label: context.tr('To time'),
+                                selectedTime: _selectedToTime,
+                                onTap: _pickToTime,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-              const SizedBox(height: 16),
+                  const SizedBox(height: 16),
 
-              // ── Step 2: Notes ─────────────────────────────────────────────
-              _SectionLabel(theme: theme, label: '4. Notes (optional)'),
-              const SizedBox(height: 8),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-                  child: TextFormField(
-                    controller: _notesController,
-                    maxLines: 4,
-                    minLines: 3,
-                    textInputAction: TextInputAction.newline,
-                    decoration: InputDecoration(
-                      hintText:
-                          'Describe the reason for this request (optional)…',
-                      alignLabelWithHint: true,
-                      prefixIcon: const Padding(
-                        padding: EdgeInsets.only(bottom: 52),
-                        child: Icon(Icons.edit_note_rounded),
-                      ),
-                      fillColor: Colors.transparent,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: BorderSide.none,
+                  // ── Step 2: Notes ─────────────────────────────────────────────
+                  _SectionLabel(
+                    theme: theme,
+                    label: context.tr('4. Notes (optional)'),
+                  ),
+                  const SizedBox(height: 8),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+                      child: TextFormField(
+                        controller: _notesController,
+                        maxLines: 4,
+                        minLines: 3,
+                        textInputAction: TextInputAction.newline,
+                        decoration: InputDecoration(
+                          hintText: context.tr(
+                            'Describe the reason for this request (optional)…',
+                          ),
+                          alignLabelWithHint: true,
+                          prefixIcon: const Padding(
+                            padding: EdgeInsets.only(bottom: 52),
+                            child: Icon(Icons.edit_note_rounded),
+                          ),
+                          fillColor: Colors.transparent,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide.none,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 28),
+                  const SizedBox(height: 28),
 
-              // ── Submit button ─────────────────────────────────────────────
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: _isSubmitting ? null : _submit,
-                  icon: _isSubmitting
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Icon(Icons.send_rounded),
-                  label: Text(_isSubmitting ? 'Submitting…' : 'Submit Request'),
-                ),
-              ),
+                  // ── Submit button ─────────────────────────────────────────────
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: _isSubmitting ? null : _submit,
+                      icon: _isSubmitting
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.5,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Icon(Icons.send_rounded),
+                      label: Text(
+                        _isSubmitting
+                            ? context.tr('Submitting…')
+                            : context.tr('Submit Request'),
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -490,7 +564,11 @@ class _StepIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    const steps = ['Type & Student', 'Date & Notes', 'Review'];
+    final steps = <String>[
+      context.tr('Type & Student'),
+      context.tr('Date & Notes'),
+      context.tr('Review'),
+    ];
 
     return Row(
       children: steps
@@ -617,9 +695,11 @@ class _DatePickerCard extends StatelessWidget {
     final theme = Theme.of(context);
     final hasDate = selectedDate != null;
     final displayText = hasDate
-        ? _formatDate(selectedDate!)
-        : 'Tap to select a date';
-    final headerText = label ?? (hasDate ? 'Selected Date' : 'Request Date');
+        ? context.formatLongDate(selectedDate!)
+        : context.tr('Tap to select a date');
+    final headerText =
+        label ??
+        (hasDate ? context.tr('Selected Date') : context.tr('Request Date'));
 
     return Card(
       child: InkWell(
@@ -680,33 +760,6 @@ class _DatePickerCard extends StatelessWidget {
       ),
     );
   }
-
-  String _formatDate(DateTime d) {
-    const months = <String>[
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ];
-    const weekdays = <String>[
-      'Monday',
-      'Tuesday',
-      'Wednesday',
-      'Thursday',
-      'Friday',
-      'Saturday',
-      'Sunday',
-    ];
-    return '${weekdays[d.weekday - 1]}, ${months[d.month - 1]} ${d.day}, ${d.year}';
-  }
 }
 
 class _TimePickerCard extends StatelessWidget {
@@ -725,11 +778,10 @@ class _TimePickerCard extends StatelessWidget {
     final theme = Theme.of(context);
     final hasTime = selectedTime != null;
     final displayText = hasTime
-        ? MaterialLocalizations.of(context).formatTimeOfDay(
-            selectedTime!,
-            alwaysUse24HourFormat: true,
-          )
-        : 'Select time';
+        ? MaterialLocalizations.of(
+            context,
+          ).formatTimeOfDay(selectedTime!, alwaysUse24HourFormat: true)
+        : context.tr('Select time');
 
     return Card(
       child: InkWell(
@@ -813,7 +865,7 @@ class _InlineError extends StatelessWidget {
                 ),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Retry')),
+            TextButton(onPressed: onRetry, child: Text(context.tr('Retry'))),
           ],
         ),
       ),

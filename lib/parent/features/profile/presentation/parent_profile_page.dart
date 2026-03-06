@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../auth/application/parent_session_controller.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
 import '../../dashboard/data/parent_dashboard_repository.dart';
@@ -39,14 +40,16 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
     final user = session.user;
 
     if (user == null) {
-      return const ParentStateView.empty(
-        title: 'Profile unavailable',
-        subtitle: 'Sign in again to view your profile information.',
+      return ParentStateView.empty(
+        title: context.tr('Profile unavailable'),
+        subtitle: context.tr('Sign in again to view your profile information.'),
       );
     }
 
     final children = dashboard.children;
-    final fullName = user.fullName.trim().isEmpty ? 'Parent' : user.fullName;
+    final fullName = user.fullName.trim().isEmpty
+        ? context.tr('Parent')
+        : user.fullName;
 
     return RefreshIndicator(
       onRefresh: _refresh,
@@ -72,7 +75,7 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                     icon: Icons.person_rounded,
                     title: fullName,
                     subtitle: user.schoolName.trim().isEmpty
-                        ? 'Parent profile'
+                        ? context.tr('Parent profile')
                         : user.schoolName,
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -83,31 +86,33 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           ParentSectionHeader(
-                            title: 'Parent Information',
-                            subtitle: 'Your account details',
+                            title: context.tr('Parent Information'),
+                            subtitle: context.tr('Your account details'),
                             icon: Icons.badge_outlined,
                           ),
                           const SizedBox(height: AppSpacing.sm),
                           _ProfileInfoRow(
-                            label: 'Full Name',
+                            label: context.tr('Full Name'),
                             value: fullName,
                             icon: Icons.person_outline_rounded,
                           ),
                           _ProfileInfoRow(
-                            label: 'Email',
+                            label: context.tr('Email'),
                             value: user.email,
                             icon: Icons.alternate_email_rounded,
                           ),
                           _ProfileInfoRow(
-                            label: 'School',
+                            label: context.tr('School'),
                             value: user.schoolName.trim().isEmpty
-                                ? 'Not available'
+                                ? context.tr('Not available')
                                 : user.schoolName,
                             icon: Icons.school_outlined,
                           ),
                           _ProfileInfoRow(
-                            label: 'Role',
-                            value: user.role.trim().isEmpty ? 'Parent' : user.role,
+                            label: context.tr('Role'),
+                            value: user.role.trim().isEmpty
+                                ? context.tr('Parent')
+                                : user.role,
                             icon: Icons.verified_user_outlined,
                             isLast: true,
                           ),
@@ -117,8 +122,8 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   ParentSectionHeader(
-                    title: 'Children',
-                    subtitle: 'Basic student information',
+                    title: context.tr('Children'),
+                    subtitle: context.tr('Basic student information'),
                     icon: Icons.child_care_rounded,
                   ),
                   const SizedBox(height: AppSpacing.sm),
@@ -126,12 +131,11 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                     const Card(
                       child: Padding(
                         padding: EdgeInsets.all(AppSpacing.md),
-                        child: Center(
-                          child: CircularProgressIndicator(),
-                        ),
+                        child: Center(child: CircularProgressIndicator()),
                       ),
                     )
-                  else if ((dashboard.error ?? '').isNotEmpty && children.isEmpty)
+                  else if ((dashboard.error ?? '').isNotEmpty &&
+                      children.isEmpty)
                     Card(
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.md),
@@ -139,7 +143,7 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Could not load child information.',
+                              context.tr('Could not load child information.'),
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w700,
                               ),
@@ -155,7 +159,7 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                             FilledButton.icon(
                               onPressed: _refresh,
                               icon: const Icon(Icons.refresh_rounded),
-                              label: const Text('Retry'),
+                              label: Text(context.tr('Retry')),
                             ),
                           ],
                         ),
@@ -166,7 +170,9 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                       child: Padding(
                         padding: const EdgeInsets.all(AppSpacing.md),
                         child: Text(
-                          'No linked children found for this account.',
+                          context.tr(
+                            'No linked children found for this account.',
+                          ),
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -175,6 +181,16 @@ class _ParentProfilePageState extends State<ParentProfilePage> {
                     )
                   else
                     _ChildrenInfoTable(children: children),
+                  const SizedBox(height: AppSpacing.md),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: () =>
+                          context.read<ParentSessionController>().logout(),
+                      icon: const Icon(Icons.logout_rounded),
+                      label: Text(context.tr('Logout')),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -208,17 +224,15 @@ class _ProfileInfoRow extends StatelessWidget {
             ? null
             : Border(
                 bottom: BorderSide(
-                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.45),
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.45,
+                  ),
                 ),
               ),
       ),
       child: Row(
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+          Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Text(
@@ -231,7 +245,7 @@ class _ProfileInfoRow extends StatelessWidget {
           const SizedBox(width: AppSpacing.xs),
           Flexible(
             child: Text(
-              value.trim().isEmpty ? 'Not available' : value.trim(),
+              value.trim().isEmpty ? context.tr('Not available') : value.trim(),
               textAlign: TextAlign.right,
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w600,
@@ -271,9 +285,12 @@ class _StudentDetailsTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final name = child.name.trim().isEmpty ? 'Student' : child.name.trim();
-    final studentId = child.studentId.trim().isEmpty ? '--' : child.studentId.trim();
+    final name = child.name.trim().isEmpty
+        ? context.tr('Student')
+        : child.name.trim();
+    final studentId = child.studentId.trim().isEmpty
+        ? '--'
+        : child.studentId.trim();
     final grade = child.grade.trim().isEmpty ? '--' : child.grade.trim();
     final section = child.section.trim().isEmpty ? '--' : child.section.trim();
     final classLabel = _classLabelForChild(child);
@@ -287,51 +304,48 @@ class _StudentDetailsTable extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.md),
         child: Table(
-          columnWidths: const {
-            0: IntrinsicColumnWidth(),
-            1: FlexColumnWidth(),
-          },
+          columnWidths: const {0: IntrinsicColumnWidth(), 1: FlexColumnWidth()},
           defaultVerticalAlignment: TableCellVerticalAlignment.middle,
           children: [
             _detailRow(
               context: context,
-              label: 'Name',
+              label: context.tr('Name'),
               value: name,
               highlighted: true,
             ),
             _detailRow(
               context: context,
-              label: 'Student ID',
+              label: context.tr('Student ID'),
               value: studentId,
             ),
             _detailRow(
               context: context,
-              label: 'Grade',
+              label: context.tr('Grade'),
               value: grade,
             ),
             _detailRow(
               context: context,
-              label: 'Section',
+              label: context.tr('Section'),
               value: section,
             ),
             _detailRow(
               context: context,
-              label: 'Class',
+              label: context.tr('Class'),
               value: classLabel,
             ),
             _detailRow(
               context: context,
-              label: 'Attendance',
+              label: context.tr('Attendance'),
               value: attendance,
             ),
             _detailRow(
               context: context,
-              label: 'Pending Requests',
+              label: context.tr('Pending Requests'),
               value: pending,
             ),
             _detailRow(
               context: context,
-              label: 'Recent Updates',
+              label: context.tr('Recent Updates'),
               value: recentUpdates,
               isLast: true,
             ),
@@ -365,7 +379,9 @@ class _StudentDetailsTable extends StatelessWidget {
             ? null
             : Border(
                 bottom: BorderSide(
-                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.4),
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.4,
+                  ),
                 ),
               ),
       ),

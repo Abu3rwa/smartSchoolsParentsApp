@@ -54,10 +54,7 @@ class HomePriorityInsightCard extends StatelessWidget {
               color: palette.iconContainer,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              palette.icon,
-              color: palette.iconColor,
-            ),
+            child: Icon(palette.icon, color: palette.iconColor),
           ),
           const SizedBox(width: 12),
           Expanded(

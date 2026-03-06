@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../l10n/app_localizations.dart';
+
 class HomeQuickAction {
   const HomeQuickAction({
     required this.icon,
@@ -15,21 +17,19 @@ class HomeQuickAction {
 }
 
 class HomeQuickActionsGrid extends StatelessWidget {
-  const HomeQuickActionsGrid({
-    super.key,
-    required this.actions,
-  });
+  const HomeQuickActionsGrid({super.key, required this.actions});
 
   final List<HomeQuickAction> actions;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Quick actions',
+          l10n?.quickAccess ?? 'Quick Access',
           style: theme.textTheme.titleSmall?.copyWith(
             fontWeight: FontWeight.w700,
             color: theme.colorScheme.onSurfaceVariant,
@@ -71,13 +71,11 @@ class _ActionCard extends StatelessWidget {
           onTap: action.onTap,
           borderRadius: BorderRadius.circular(14),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            constraints: const BoxConstraints(minHeight: 40),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: action.color.withValues(alpha: 0.28),
-              ),
+              border: Border.all(color: action.color.withValues(alpha: 0.28)),
             ),
             child: Row(
               children: [

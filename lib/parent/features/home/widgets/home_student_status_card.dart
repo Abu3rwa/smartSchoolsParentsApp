@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../dashboard/data/parent_dashboard_repository.dart';
 
@@ -57,7 +58,7 @@ class HomeStudentStatusCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        _classLabel(child),
+                        _classLabel(context, child),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.onSurfaceVariant,
                           fontWeight: FontWeight.w600,
@@ -66,7 +67,10 @@ class HomeStudentStatusCard extends StatelessWidget {
                       if (child.studentId.trim().isNotEmpty) ...[
                         const SizedBox(height: 2),
                         Text(
-                          'Student ID: ${child.studentId}',
+                          context.tr(
+                            'Student ID: {id}',
+                            args: <String, String>{'id': child.studentId},
+                          ),
                           style: theme.textTheme.labelSmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),
@@ -90,14 +94,24 @@ class HomeStudentStatusCard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 _StatusPill(
-                  label: 'Attendance ${attendance.toStringAsFixed(0)}%',
+                  label: context.tr(
+                    'Attendance {value}%',
+                    args: <String, String>{
+                      'value': attendance.toStringAsFixed(0),
+                    },
+                  ),
                   icon: Icons.insights_rounded,
                   color: attendanceColor,
                 ),
                 _StatusPill(
                   label: child.pendingRequestsCount == 0
-                      ? 'No pending requests'
-                      : '${child.pendingRequestsCount} pending request${child.pendingRequestsCount == 1 ? '' : 's'}',
+                      ? context.tr('No pending requests')
+                      : context.tr(
+                          '{count} pending requests',
+                          args: <String, String>{
+                            'count': '${child.pendingRequestsCount}',
+                          },
+                        ),
                   icon: Icons.pending_actions_rounded,
                   color: child.pendingRequestsCount > 0
                       ? AppColors.statusPending
@@ -110,7 +124,7 @@ class HomeStudentStatusCard extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: onViewRequests,
                 icon: const Icon(Icons.fact_check_outlined, size: 18),
-                label: const Text('Review pending requests'),
+                label: Text(context.tr('Review pending requests')),
                 style: FilledButton.styleFrom(
                   minimumSize: const Size(0, 48),
                   foregroundColor: AppColors.warningText,
@@ -124,13 +138,19 @@ class HomeStudentStatusCard extends StatelessWidget {
     );
   }
 
-  String _classLabel(ParentDashboardChild child) {
+  String _classLabel(BuildContext context, ParentDashboardChild child) {
     final tokens = <String>[
       child.className.trim(),
       child.grade.trim(),
-      child.section.trim().isEmpty ? '' : 'Section ${child.section.trim()}',
+      child.section.trim().isEmpty
+          ? ''
+          : context.tr(
+              'Section {section}',
+              args: <String, String>{'section': child.section.trim()},
+            ),
     ].where((token) => token.isNotEmpty).toList(growable: false);
-    return tokens.isEmpty ? 'Class information unavailable' : tokens.join(' • ');
+    if (tokens.isEmpty) return context.tr('Class information unavailable');
+    return tokens.join(' • ');
   }
 
   String _initialsFor(String value) {
@@ -185,7 +205,7 @@ class _AttendanceRing extends StatelessWidget {
                 ),
               ),
               Text(
-                'Attendance',
+                context.tr('Attendance'),
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

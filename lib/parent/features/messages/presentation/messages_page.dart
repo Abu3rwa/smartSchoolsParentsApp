@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
 import '../application/parent_messages_notifier.dart';
@@ -125,12 +126,11 @@ class _MessagesPageState extends State<MessagesPage> with WidgetsBindingObserver
   @override
   Widget build(BuildContext context) {
     _handleComposeIntentFromQuery();
-    final theme = Theme.of(context);
     final notifier = context.watch<ParentMessagesNotifier>();
     final threads = notifier.threads;
 
     if (notifier.isLoading && threads.isEmpty) {
-      return const ParentStateView.loading(message: 'Loading messages...');
+      return ParentStateView.loading(message: context.tr('Loading messages...'));
     }
 
     if ((notifier.error ?? '').isNotEmpty && threads.isEmpty) {
@@ -164,14 +164,19 @@ class _MessagesPageState extends State<MessagesPage> with WidgetsBindingObserver
               child: _wrapContent(
                 ParentHeroBanner(
                   title: notifier.unreadCount > 0
-                      ? '${notifier.unreadCount} unread message${notifier.unreadCount == 1 ? '' : 's'}'
-                      : 'All caught up',
-                  subtitle: 'Messages from teachers and school staff',
+                      ? context.tr(
+                          '{count} unread messages',
+                          args: <String, String>{
+                            'count': '${notifier.unreadCount}',
+                          },
+                        )
+                      : context.tr('All caught up'),
+                  subtitle: context.tr('Messages from teachers and school staff'),
                   icon: Icons.chat_bubble_outline_rounded,
                   trailing: FilledButton.tonalIcon(
                     onPressed: _openComposeSheet,
                     icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: const Text('New'),
+                    label: Text(context.tr('New')),
                     style: FilledButton.styleFrom(
                       foregroundColor: Colors.white,
                       backgroundColor: Colors.white.withValues(alpha: 0.16),

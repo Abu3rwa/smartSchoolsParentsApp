@@ -2,6 +2,7 @@ import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 
 class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
@@ -104,7 +105,13 @@ class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
                               scale: titleScale,
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                '$_greetingEmoji  Good ${_greetOf()}, $firstName',
+                                '$_greetingEmoji  ${context.tr(
+                                  'Good {greet}, {name}',
+                                  args: <String, String>{
+                                    'greet': context.tr(_greetOf()),
+                                    'name': firstName,
+                                  },
+                                )}',
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w800,
@@ -164,7 +171,7 @@ class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
                         children: [
                           _HeaderStat(
                             icon: Icons.notifications_outlined,
-                            label: 'Unread',
+                            label: context.tr('Unread'),
                             value: unreadAlerts,
                             accent: unreadAlerts > 0,
                             accentColor: Colors.amber.shade300,
@@ -172,7 +179,7 @@ class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
                           const SizedBox(width: 10),
                           _HeaderStat(
                             icon: Icons.fact_check_outlined,
-                            label: 'Pending',
+                            label: context.tr('Pending'),
                             value: pendingRequests,
                             accent: pendingRequests > 0,
                             accentColor: const Color(0xFFFCA5A5),
@@ -180,7 +187,7 @@ class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
                           const SizedBox(width: 10),
                           _HeaderStat(
                             icon: Icons.groups_2_outlined,
-                            label: 'Children',
+                            label: context.tr('Children'),
                             value: childrenCount,
                             accent: false,
                             accentColor: Colors.white,
@@ -200,9 +207,9 @@ class HomeCollapsibleHeaderDelegate extends SliverPersistentHeaderDelegate {
 
   String _greetOf() {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'morning';
-    if (hour < 18) return 'afternoon';
-    return 'evening';
+    if (hour < 12) return 'Morning';
+    if (hour < 18) return 'Afternoon';
+    return 'Evening';
   }
 
   String get _greetingEmoji {

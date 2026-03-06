@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 
 class HomeDashboardSummaryStrip extends StatelessWidget {
@@ -31,7 +32,7 @@ class HomeDashboardSummaryStrip extends StatelessWidget {
           Expanded(
             child: _SummaryMetric(
               icon: Icons.mark_email_unread_rounded,
-              label: 'Unread',
+              label: context.tr('Unread'),
               value: unreadAlerts.toString(),
               color: unreadAlerts > 0 ? AppColors.typeReport : theme.colorScheme.onSurface,
             ),
@@ -40,7 +41,7 @@ class HomeDashboardSummaryStrip extends StatelessWidget {
           Expanded(
             child: _SummaryMetric(
               icon: Icons.pending_actions_rounded,
-              label: 'Pending',
+              label: context.tr('Pending'),
               value: pendingRequests.toString(),
               color: pendingRequests > 0
                   ? AppColors.statusPending
@@ -51,7 +52,7 @@ class HomeDashboardSummaryStrip extends StatelessWidget {
           Expanded(
             child: _SummaryMetric(
               icon: Icons.groups_2_rounded,
-              label: 'Children',
+              label: context.tr('Children'),
               value: childrenCount.toString(),
               color: theme.colorScheme.onSurface,
             ),
@@ -87,7 +88,10 @@ class _SummaryMetric extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Semantics(
-      label: '$label: $value',
+      label: context.tr(
+        '{label}: {value}',
+        args: <String, String>{'label': label, 'value': value},
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Column(

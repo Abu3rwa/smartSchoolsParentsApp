@@ -24,6 +24,8 @@ import '../features/progress/presentation/parent_timetable_page.dart';
 import '../features/updates/application/updates_notifier.dart';
 import '../features/updates/presentation/update_detail_page.dart';
 import '../features/updates/presentation/updates_page.dart';
+import '../features/shared/presentation/school_logo_badge.dart';
+import '../localization/parent_localization.dart';
 import '../theme/app_colors.dart';
 
 GoRouter buildParentRouter(ParentSessionController sessionController) {
@@ -156,10 +158,7 @@ GoRouter buildParentRouter(ParentSessionController sessionController) {
             path: '/profile',
             builder: (context, state) => const ParentProfilePage(),
           ),
-          GoRoute(
-            path: '/settings',
-            redirect: (context, state) => '/profile',
-          ),
+          GoRoute(path: '/settings', redirect: (context, state) => '/profile'),
           GoRoute(
             path: '/messages',
             builder: (context, state) => const MessagesPage(),
@@ -206,7 +205,10 @@ class _SplashPage extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [AppColors.splashGradientStart, AppColors.splashGradientEnd],
+            colors: [
+              AppColors.splashGradientStart,
+              AppColors.splashGradientEnd,
+            ],
           ),
         ),
         child: Center(
@@ -228,7 +230,7 @@ class _SplashPage extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'Loading NextGen School',
+                context.tr('Loading NextGen School'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -312,26 +314,42 @@ class _ParentShellState extends State<_ParentShell>
     return 0;
   }
 
-  String _titleFromLocation(String location, ParentSessionController session) {
+  String _titleFromLocation(
+    BuildContext context,
+    String location,
+    ParentSessionController session,
+  ) {
     if (location.startsWith('/academics')) {
-      return location == '/academics' ? 'Academic Stats' : 'Subject Details';
+      return location == '/academics'
+          ? context.tr('Academic Stats')
+          : context.tr('Subject Details');
     }
-    if (location.startsWith('/attendance-summary')) return 'Attendance Summary';
-    if (location.startsWith('/timetable')) return 'Timetable';
-    if (location.startsWith('/child-reports')) return 'Child Reports';
-    if (location.startsWith('/reports')) return 'Report';
-    if (location.startsWith('/requests')) return 'Attendance Requests';
-    if (location.startsWith('/updates'))
-      return location == '/updates' ? 'Updates' : 'Update';
-    if (location.startsWith('/calendar')) return 'School Calendar';
-    if (location.startsWith('/messages'))
-      return location == '/messages' ? 'Messages' : 'Conversation';
+    if (location.startsWith('/attendance-summary')) {
+      return context.tr('Attendance Summary');
+    }
+    if (location.startsWith('/timetable')) return context.tr('Timetable');
+    if (location.startsWith('/child-reports'))
+      return context.tr('Child Reports');
+    if (location.startsWith('/reports')) return context.tr('Report');
+    if (location.startsWith('/requests'))
+      return context.tr('Attendance Requests');
+    if (location.startsWith('/updates')) {
+      return location == '/updates'
+          ? context.tr('Updates')
+          : context.tr('Update');
+    }
+    if (location.startsWith('/calendar')) return context.tr('School Calendar');
+    if (location.startsWith('/messages')) {
+      return location == '/messages'
+          ? context.tr('Messages')
+          : context.tr('Conversation');
+    }
     if (location.startsWith('/profile') || location.startsWith('/settings')) {
-      return 'Profile';
+      return context.tr('Profile');
     }
 
     final schoolName = session.user?.schoolName ?? '';
-    return schoolName.isNotEmpty ? schoolName : 'Parent Dashboard';
+    return schoolName.isNotEmpty ? schoolName : context.tr('Parent Dashboard');
   }
 
   void _navigateFromIndex(BuildContext context, int index) {
@@ -363,17 +381,20 @@ class _ParentShellState extends State<_ParentShell>
     return '$value';
   }
 
-  Widget _badgeIcon({
-    required int count,
-    required Widget icon,
-  }) {
+  void _toggleLanguage(BuildContext context) {
+    final localeController = context.read<ParentLocaleController>();
+    final activeLanguageCode =
+        (localeController.locale ?? Localizations.localeOf(context))
+            .languageCode
+            .toLowerCase();
+    final nextLanguageCode = activeLanguageCode == 'ar' ? 'en' : 'ar';
+    localeController.setLocaleCode(nextLanguageCode);
+  }
+
+  Widget _badgeIcon({required int count, required Widget icon}) {
     final label = _badgeLabelForCount(count);
     if (label.isEmpty) return icon;
-    return Badge(
-      label: Text(label),
-      offset: const Offset(4, -4),
-      child: icon,
-    );
+    return Badge(label: Text(label), offset: const Offset(4, -4), child: icon);
   }
 
   @override
@@ -387,7 +408,7 @@ class _ParentShellState extends State<_ParentShell>
     }
     final index = _indexFromLocation(location);
     final session = context.watch<ParentSessionController>();
-    final title = _titleFromLocation(location, session);
+    final title = _titleFromLocation(context, location, session);
     final dashboard = context.watch<ParentDashboardNotifier>();
     final updates = context.watch<UpdatesNotifier>();
     final messages = context.watch<ParentMessagesNotifier>();
@@ -405,7 +426,12 @@ class _ParentShellState extends State<_ParentShell>
         ? updates.unreadCount
         : (dashboard.summary?.unreadNotificationsCount ?? 0);
     final unreadMessages = messages.unreadCount;
-    final firstName = session.user?.firstName ?? '';
+    final localeController = context.watch<ParentLocaleController>();
+    final activeLanguageCode =
+        (localeController.locale ?? Localizations.localeOf(context))
+            .languageCode
+            .toLowerCase();
+    final languageToggleLabel = activeLanguageCode == 'ar' ? 'EN' : 'AR';
 
     return Scaffold(
       appBar: AppBar(
@@ -432,7 +458,19 @@ class _ParentShellState extends State<_ParentShell>
             ),
           ),
         ),
-        title: Text(title),
+        title: Row(
+          children: [
+            SchoolLogoBadge(logoUrl: session.user?.schoolLogoUrl),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
           child: Divider(
@@ -441,42 +479,15 @@ class _ParentShellState extends State<_ParentShell>
           ),
         ),
         actions: [
-          if (firstName.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(right: 4),
-              child: Chip(
-                avatar: CircleAvatar(
-                  radius: 11,
-                  backgroundColor: Colors.white.withValues(alpha: 0.88),
-                  child: Text(
-                    firstName.substring(0, 1).toUpperCase(),
-                    style: TextStyle(
-                      color: AppColors.brandBlueDark,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 11,
-                    ),
-                  ),
-                ),
-                label: Text(
-                  firstName,
-                  style: theme.textTheme.labelMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.brandBlueDark,
-                  ),
-                ),
-                backgroundColor: Colors.white.withValues(alpha: 0.9),
-                shape: StadiumBorder(
-                  side: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.95),
-                  ),
-                ),
-                visualDensity: VisualDensity.compact,
+          TextButton(
+            onPressed: () => _toggleLanguage(context),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.white,
+              textStyle: theme.textTheme.labelLarge?.copyWith(
+                fontWeight: FontWeight.w800,
               ),
             ),
-          IconButton(
-            tooltip: 'Logout',
-            icon: const Icon(Icons.logout),
-            onPressed: () => context.read<ParentSessionController>().logout(),
+            child: Text(languageToggleLabel),
           ),
         ],
       ),
@@ -494,7 +505,7 @@ class _ParentShellState extends State<_ParentShell>
           ? FloatingActionButton.extended(
               onPressed: () => context.push('/requests/new'),
               icon: const Icon(Icons.add),
-              label: const Text('New Request'),
+              label: Text(context.tr('New Request')),
             )
           : null,
       bottomNavigationBar: Container(
@@ -502,10 +513,7 @@ class _ParentShellState extends State<_ParentShell>
           gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [
-              AppColors.brandBlueDark,
-              AppColors.brandBlue,
-            ],
+            colors: [AppColors.brandBlueDark, AppColors.brandBlue],
             stops: [0.0, 1.0],
           ),
           boxShadow: [
@@ -517,10 +525,9 @@ class _ParentShellState extends State<_ParentShell>
           ],
         ),
         child: NavigationBarTheme(
-          data: NavigationBarTheme.of(context).copyWith(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-          ),
+          data: NavigationBarTheme.of(
+            context,
+          ).copyWith(backgroundColor: Colors.transparent, elevation: 0),
           child: NavigationBar(
             selectedIndex: index,
             onDestinationSelected: (selectedIndex) {
@@ -529,17 +536,17 @@ class _ParentShellState extends State<_ParentShell>
               _navigateFromIndex(context, selectedIndex);
             },
             destinations: [
-              const NavigationDestination(
+              NavigationDestination(
                 icon: Icon(Icons.home_outlined),
                 selectedIcon: Icon(Icons.home),
-                label: 'Dashboard',
-                tooltip: 'Dashboard',
+                label: context.tr('Dashboard'),
+                tooltip: context.tr('Dashboard'),
               ),
-              const NavigationDestination(
+              NavigationDestination(
                 icon: Icon(Icons.fact_check_outlined),
                 selectedIcon: Icon(Icons.fact_check),
-                label: 'Requests',
-                tooltip: 'Attendance Requests',
+                label: context.tr('Requests'),
+                tooltip: context.tr('Attendance Requests'),
               ),
               NavigationDestination(
                 icon: _badgeIcon(
@@ -550,8 +557,8 @@ class _ParentShellState extends State<_ParentShell>
                   count: unreadAlerts,
                   icon: const Icon(Icons.notifications),
                 ),
-                label: 'Updates',
-                tooltip: 'Updates',
+                label: context.tr('Updates'),
+                tooltip: context.tr('Updates'),
               ),
               NavigationDestination(
                 icon: _badgeIcon(
@@ -562,14 +569,14 @@ class _ParentShellState extends State<_ParentShell>
                   count: unreadMessages,
                   icon: const Icon(Icons.chat_bubble_rounded),
                 ),
-                label: 'Messages',
-                tooltip: 'Messages',
+                label: context.tr('Messages'),
+                tooltip: context.tr('Messages'),
               ),
-              const NavigationDestination(
+              NavigationDestination(
                 icon: Icon(Icons.person_outline_rounded),
                 selectedIcon: Icon(Icons.person_rounded),
-                label: 'Profile',
-                tooltip: 'Profile',
+                label: context.tr('Profile'),
+                tooltip: context.tr('Profile'),
               ),
             ],
           ),

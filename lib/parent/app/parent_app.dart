@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import '../../l10n/app_localizations.dart';
 
 import '../core/providers/core_providers.dart';
 import '../features/auth/application/parent_session_controller.dart';
 import '../features/messages/application/parent_messages_notifier.dart';
 import '../features/notifications/application/parent_push_bootstrap_service.dart';
 import '../features/updates/application/updates_notifier.dart';
+import '../localization/parent_localization.dart';
 import '../theme/parent_theme.dart';
 import 'router.dart';
 
@@ -81,10 +83,14 @@ class _ParentRouterAppState extends State<_ParentRouterApp> {
     if (_router == null) {
       return const SizedBox.shrink();
     }
+    final locale = context.watch<ParentLocaleController>().locale;
     return MaterialApp.router(
-      title: 'NextGen School',
+      title: context.tr('NextGen School'),
       debugShowCheckedModeBanner: false,
       theme: buildParentTheme(),
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: _router,
     );
   }

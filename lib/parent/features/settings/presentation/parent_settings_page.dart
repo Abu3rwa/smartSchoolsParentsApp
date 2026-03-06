@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 import '../../shared/presentation/parent_page_components.dart';
 import '../data/parent_settings_repository.dart';
@@ -32,6 +33,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
     try {
       final data = await context.read<ParentSettingsRepository>().getSettings();
       if (!mounted) return;
+      context.read<ParentLocaleController>().setLocaleCode(data.language);
       setState(() {
         _settings = data;
       });
@@ -62,8 +64,9 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
       setState(() {
         _settings = next;
       });
+      context.read<ParentLocaleController>().setLocaleCode(next.language);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Settings saved')),
+        SnackBar(content: Text(context.tr('Settings saved'))),
       );
     } catch (e) {
       if (!mounted) return;
@@ -83,12 +86,12 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
     final theme = Theme.of(context);
 
     if (_loading && _settings == null) {
-      return const ParentStateView.loading(message: 'Loading settings...');
+      return ParentStateView.loading(message: context.tr('Loading settings...'));
     }
 
     if ((_error ?? '').isNotEmpty && _settings == null) {
       return ParentStateView.error(
-        title: 'Could not load settings',
+        title: context.tr('Could not load settings'),
         subtitle: _error!,
         onRetry: _load,
       );
@@ -114,8 +117,10 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
             child: Column(
               children: [
                 ParentHeroBanner(
-                  title: 'Preferences',
-                  subtitle: 'Control notifications and language settings',
+                  title: context.tr('Preferences'),
+                  subtitle: context.tr(
+                    'Control notifications and language settings',
+                  ),
                   icon: Icons.tune_rounded,
                   trailing: FilledButton.tonal(
                     onPressed: _saving ? null : _save,
@@ -123,7 +128,9 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                       foregroundColor: Colors.white,
                       backgroundColor: Colors.white.withValues(alpha: 0.16),
                     ),
-                    child: Text(_saving ? 'Saving...' : 'Save'),
+                    child: Text(
+                      _saving ? context.tr('Saving...') : context.tr('Save'),
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.md),
@@ -133,20 +140,29 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const ParentSectionHeader(
-                          title: 'Language',
-                          subtitle: 'Choose your preferred app language',
+                        ParentSectionHeader(
+                          title: context.tr('Language'),
+                          subtitle: context.tr('Choose your preferred app language'),
                           icon: Icons.translate_rounded,
                         ),
                         const SizedBox(height: AppSpacing.sm),
                         DropdownButtonFormField<String>(
                           value: settings.language,
-                          items: const [
-                            DropdownMenuItem(value: 'en', child: Text('English')),
-                            DropdownMenuItem(value: 'ar', child: Text('Arabic')),
+                          items: [
+                            DropdownMenuItem(
+                              value: 'en',
+                              child: Text(context.tr('English')),
+                            ),
+                            DropdownMenuItem(
+                              value: 'ar',
+                              child: Text(context.tr('Arabic')),
+                            ),
                           ],
                           onChanged: (value) {
                             if (value == null || value.trim().isEmpty) return;
+                            context.read<ParentLocaleController>().setLocaleCode(
+                              value,
+                            );
                             setState(() {
                               _settings = settings.copyWith(language: value);
                             });
@@ -163,7 +179,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                     child: Column(
                       children: [
                         _SettingTile(
-                          label: 'Push notifications',
+                          label: context.tr('Push notifications'),
                           value: settings.push,
                           onChanged: (value) {
                             setState(() {
@@ -172,7 +188,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                           },
                         ),
                         _SettingTile(
-                          label: 'Email notifications',
+                          label: context.tr('Email notifications'),
                           value: settings.email,
                           onChanged: (value) {
                             setState(() {
@@ -181,7 +197,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                           },
                         ),
                         _SettingTile(
-                          label: 'Attendance alerts',
+                          label: context.tr('Attendance alerts'),
                           value: settings.attendance,
                           onChanged: (value) {
                             setState(() {
@@ -190,7 +206,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                           },
                         ),
                         _SettingTile(
-                          label: 'Grades alerts',
+                          label: context.tr('Grades alerts'),
                           value: settings.grades,
                           onChanged: (value) {
                             setState(() {
@@ -199,7 +215,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                           },
                         ),
                         _SettingTile(
-                          label: 'Homework alerts',
+                          label: context.tr('Homework alerts'),
                           value: settings.homework,
                           onChanged: (value) {
                             setState(() {
@@ -208,7 +224,7 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                           },
                         ),
                         _SettingTile(
-                          label: 'Reports alerts',
+                          label: context.tr('Reports alerts'),
                           value: settings.reports,
                           onChanged: (value) {
                             setState(() {
@@ -241,7 +257,11 @@ class _ParentSettingsPageState extends State<ParentSettingsPage> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.save_outlined),
-                    label: Text(_saving ? 'Saving...' : 'Save Settings'),
+                    label: Text(
+                      _saving
+                          ? context.tr('Saving...')
+                          : context.tr('Save Settings'),
+                    ),
                   ),
                 ),
               ],

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
 import '../../shared/presentation/parent_page_components.dart';
@@ -79,11 +80,11 @@ class _UpdatesPageState extends State<UpdatesPage> {
           children: [
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: 16),
-            Text('Could not load updates'),
+            Text(context.tr('Could not load updates')),
             const SizedBox(height: 8),
             FilledButton(
               onPressed: () => context.read<UpdatesNotifier>().load(force: true),
-              child: const Text('Retry'),
+              child: Text(context.tr('Retry')),
             ),
           ],
         ),
@@ -121,14 +122,14 @@ class _UpdatesPageState extends State<UpdatesPage> {
               ),
               const SizedBox(height: 20),
               Text(
-                'No updates yet',
+                context.tr('No updates yet'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Updates from teachers will appear here',
+                context.tr('Updates from teachers will appear here'),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),

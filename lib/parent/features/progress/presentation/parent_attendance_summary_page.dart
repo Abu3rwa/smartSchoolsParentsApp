@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../localization/parent_localization.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../dashboard/application/parent_dashboard_notifier.dart';
@@ -116,7 +117,7 @@ class _ParentAttendanceSummaryPageState
     if ((dashboard.error ?? '').isNotEmpty && children.isEmpty) {
       return ParentStateMessage(
         icon: Icons.cloud_off_rounded,
-        title: 'Could not load children',
+        title: context.tr('Could not load children'),
         message: dashboard.error!,
       );
     }
@@ -126,10 +127,10 @@ class _ParentAttendanceSummaryPageState
       dashboard.selectedChildId,
     );
     if (children.isEmpty || selectedChildId == null) {
-      return const ParentStateMessage(
+      return ParentStateMessage(
         icon: Icons.school_outlined,
-        title: 'No child selected',
-        message: 'Choose a linked child from dashboard first.',
+        title: context.tr('No child selected'),
+        message: context.tr('Choose a linked child from the dashboard first.'),
       );
     }
     final selectedChild = children.firstWhere(
@@ -166,10 +167,13 @@ class _ParentAttendanceSummaryPageState
                 children: [
                   ParentHeroBanner(
                     icon: Icons.analytics_outlined,
-                    title: 'Attendance Summary',
-                    subtitle: 'Monthly insights for ${selectedChild.name}',
+                    title: context.tr('Attendance Summary'),
+                    subtitle: context.tr(
+                      'Monthly insights for {name}',
+                      args: <String, String>{'name': selectedChild.name},
+                    ),
                     trailing: StatusPill(
-                      label: _monthLabel(_selectedMonth),
+                      label: _monthLabel(context, _selectedMonth),
                       color: Colors.white,
                     ),
                     gradient: LinearGradient(
@@ -196,7 +200,7 @@ class _ParentAttendanceSummaryPageState
                   if (children.length > 1) const SizedBox(height: AppSpacing.md),
                   _MonthNavigatorCard(
                     childName: selectedChild.name,
-                    monthLabel: _monthLabel(_selectedMonth),
+                    monthLabel: _monthLabel(context, _selectedMonth),
                     canMoveForward: _canMoveForward,
                     onPrevious: _goToPreviousMonth,
                     onNext: _goToNextMonth,
@@ -212,12 +216,12 @@ class _ParentAttendanceSummaryPageState
                       if (snapshot.hasError && snapshot.data == null) {
                         return ParentStateMessage(
                           icon: Icons.cloud_off_rounded,
-                          title: 'Could not load attendance',
+                          title: context.tr('Could not load attendance'),
                           message: snapshot.error.toString().replaceFirst(
                             'Exception: ',
                             '',
                           ),
-                          actionLabel: 'Retry',
+                          actionLabel: context.tr('Retry'),
                           onAction: () => setState(() {}),
                           scrollable: false,
                         );
@@ -225,15 +229,15 @@ class _ParentAttendanceSummaryPageState
 
                       final data = snapshot.data;
                       if (data == null) {
-                        return const ParentStateMessage(
+                        return ParentStateMessage(
                           icon: Icons.event_busy_outlined,
-                          title: 'No attendance data',
-                          message: 'No records available for this month.',
+                          title: context.tr('No attendance data'),
+                          message: context.tr('No records available for this month.'),
                           scrollable: false,
                         );
                       }
 
-                      final status = _attendanceStatus(data.attendanceRate);
+                      final status = _attendanceStatus(context, data.attendanceRate);
                       final statusColor = _attendanceColor(data.attendanceRate);
 
                       return Column(
@@ -241,8 +245,11 @@ class _ParentAttendanceSummaryPageState
                         children: [
                           ParentPageSectionHeader(
                             icon: Icons.insights_rounded,
-                            title: 'Attendance Overview',
-                            subtitle: 'Monthly summary for ${selectedChild.name}',
+                            title: context.tr('Attendance Overview'),
+                            subtitle: context.tr(
+                              'Monthly summary for {name}',
+                              args: <String, String>{'name': selectedChild.name},
+                            ),
                             trailing: StatusPill(
                               label: status,
                               color: statusColor,
@@ -251,23 +258,23 @@ class _ParentAttendanceSummaryPageState
                           const SizedBox(height: AppSpacing.xs),
                           _AttendanceHeroCard(
                             childName: selectedChild.name,
-                            monthLabel: _monthLabel(_selectedMonth),
+                            monthLabel: _monthLabel(context, _selectedMonth),
                             attendanceRate: data.attendanceRate,
                             statusColor: statusColor,
                           ),
                           const SizedBox(height: AppSpacing.sm),
-                          const ParentPageSectionHeader(
+                          ParentPageSectionHeader(
                             icon: Icons.stacked_bar_chart_rounded,
-                            title: 'Breakdown',
-                            subtitle: 'Present, absent and late totals',
+                            title: context.tr('Breakdown'),
+                            subtitle: context.tr('Present, absent and late totals'),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           _ResponsiveMetrics(data: data),
                           const SizedBox(height: AppSpacing.sm),
-                          const ParentPageSectionHeader(
+                          ParentPageSectionHeader(
                             icon: Icons.bolt_rounded,
-                            title: 'Quick Access',
-                            subtitle: 'Open related pages for this child',
+                            title: context.tr('Quick Access'),
+                            subtitle: context.tr('Open related pages for this child'),
                           ),
                           const SizedBox(height: AppSpacing.xs),
                           _ResponsiveQuickActions(selectedChildId: selectedChildId),
@@ -361,7 +368,7 @@ class _MonthNavigatorCard extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: onPrevious,
                           icon: const Icon(Icons.chevron_left_rounded),
-                          label: const Text('Previous'),
+                          label: Text(context.tr('Previous')),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.xs),
@@ -369,7 +376,7 @@ class _MonthNavigatorCard extends StatelessWidget {
                         child: OutlinedButton.icon(
                           onPressed: canMoveForward ? onNext : null,
                           icon: const Icon(Icons.chevron_right_rounded),
-                          label: const Text('Next'),
+                          label: Text(context.tr('Next')),
                         ),
                       ),
                     ],
@@ -381,7 +388,7 @@ class _MonthNavigatorCard extends StatelessWidget {
             return Row(
               children: [
                 IconButton(
-                  tooltip: 'Previous month',
+                  tooltip: context.tr('Previous month'),
                   onPressed: onPrevious,
                   icon: const Icon(Icons.chevron_left_rounded),
                 ),
@@ -405,7 +412,9 @@ class _MonthNavigatorCard extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: canMoveForward ? 'Next month' : 'Current month',
+                  tooltip: canMoveForward
+                      ? context.tr('Next month')
+                      : context.tr('Current month'),
                   onPressed: canMoveForward ? onNext : null,
                   icon: const Icon(Icons.chevron_right_rounded),
                 ),
@@ -504,7 +513,7 @@ class _AttendanceHeroCard extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
-                  'Attendance performance',
+                  context.tr('Attendance performance'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w600,
@@ -537,7 +546,7 @@ class _AttendanceHeroCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'Attendance performance',
+                      context.tr('Attendance performance'),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
@@ -640,19 +649,19 @@ class _ResponsiveMetrics extends StatelessWidget {
   Widget build(BuildContext context) {
     final cards = <Widget>[
       _MetricCard(
-        label: 'Present',
+        label: context.tr('Present'),
         value: '${data.present}',
         color: AppColors.statusApproved,
         icon: Icons.check_circle_outline_rounded,
       ),
       _MetricCard(
-        label: 'Absent',
+        label: context.tr('Absent'),
         value: '${data.absent}',
         color: AppColors.statusRejected,
         icon: Icons.cancel_outlined,
       ),
       _MetricCard(
-        label: 'Late',
+        label: context.tr('Late'),
         value: '${data.late}',
         color: AppColors.attendanceWarning,
         icon: Icons.schedule_rounded,
@@ -709,19 +718,19 @@ class _ResponsiveQuickActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final actions = <_QuickActionData>[
       _QuickActionData(
-        label: 'Academics',
+        label: context.tr('Academics'),
         icon: Icons.auto_graph_rounded,
         color: AppColors.quickActionAcademics,
         route: '/academics?childId=${Uri.encodeComponent(selectedChildId)}',
       ),
       _QuickActionData(
-        label: 'Timetable',
+        label: context.tr('Timetable'),
         icon: Icons.calendar_month_outlined,
         color: AppColors.quickActionTimetable,
         route: '/timetable?childId=${Uri.encodeComponent(selectedChildId)}',
       ),
       _QuickActionData(
-        label: 'Reports',
+        label: context.tr('Reports'),
         icon: Icons.description_outlined,
         color: AppColors.quickActionReports,
         route: '/child-reports?childId=${Uri.encodeComponent(selectedChildId)}',
@@ -793,30 +802,16 @@ class _QuickActionData {
   final String route;
 }
 
-String _attendanceStatus(double rate) {
-  if (rate >= 90) return 'Excellent';
-  if (rate >= 80) return 'On Track';
-  return 'Needs Focus';
+String _attendanceStatus(BuildContext context, double rate) {
+  if (rate >= 90) return context.tr('Excellent');
+  if (rate >= 80) return context.tr('On Track');
+  return context.tr('Needs Focus');
 }
 
 Color _attendanceColor(double rate) {
   return AppColors.forAttendanceRate(rate);
 }
 
-String _monthLabel(DateTime month) {
-  const months = <String>[
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
-  return '${months[month.month - 1]} ${month.year}';
+String _monthLabel(BuildContext context, DateTime month) {
+  return context.formatMonthYear(month);
 }

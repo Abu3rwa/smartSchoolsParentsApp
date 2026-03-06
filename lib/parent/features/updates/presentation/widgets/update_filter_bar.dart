@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../localization/parent_localization.dart';
+
 class UpdateFilterBar extends StatelessWidget {
   const UpdateFilterBar({
     super.key,
@@ -37,7 +39,7 @@ class UpdateFilterBar extends StatelessWidget {
             child: Row(
               children: [
                 _ChildChip(
-                  label: 'All',
+                  label: context.tr('All'),
                   icon: Icons.people_outline,
                   selected: selectedChildId == null,
                   onTap: () => onChildSelected(null),
@@ -70,7 +72,7 @@ class UpdateFilterBar extends StatelessWidget {
             children: [
               // Unread toggle chip
               _FilterToggleChip(
-                label: 'Unread only',
+                label: context.tr('Unread only'),
                 icon: Icons.mark_email_unread_outlined,
                 selected: unreadOnly,
                 onTap: () => onUnreadOnlyChanged(!unreadOnly),
@@ -79,7 +81,7 @@ class UpdateFilterBar extends StatelessWidget {
               const SizedBox(width: 8),
               // All types chip
               _TypeChip(
-                label: 'All types',
+                label: context.tr('All types'),
                 icon: Icons.filter_list_rounded,
                 selected: selectedType == null,
                 onTap: () => onTypeSelected(null),

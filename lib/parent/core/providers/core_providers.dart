@@ -19,6 +19,7 @@ import '../../features/progress/data/parent_progress_repository.dart';
 import '../../features/settings/data/parent_settings_repository.dart';
 import '../../features/updates/application/updates_notifier.dart';
 import '../../features/updates/data/updates_repository.dart';
+import '../../localization/parent_localization.dart';
 import '../network/api_client.dart';
 import '../storage/token_store.dart';
 
@@ -26,6 +27,9 @@ List<SingleChildWidget> buildParentCoreProviders() {
   return [
     Provider<TokenStore>(
       create: (_) => TokenStore(),
+    ),
+    ChangeNotifierProvider<ParentLocaleController>(
+      create: (_) => ParentLocaleController(),
     ),
     Provider<ApiClient>(
       create: (_) => ApiClient(),
