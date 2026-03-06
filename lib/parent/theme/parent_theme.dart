@@ -299,7 +299,9 @@ ThemeData buildParentTheme() {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         shadowColor: strongShadow,
-        side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.6)),
+        side: BorderSide(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+        ),
         textStyle: GoogleFonts.inter(fontWeight: FontWeight.w700, fontSize: 15),
       ),
     ),
@@ -308,7 +310,9 @@ ThemeData buildParentTheme() {
         minimumSize: const Size(0, 50),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.8)),
+        side: BorderSide(
+          color: colorScheme.outlineVariant.withValues(alpha: 0.8),
+        ),
         textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600, fontSize: 14),
       ),
     ),
@@ -329,13 +333,22 @@ ThemeData buildParentTheme() {
       actionTextColor: const Color(0xFF93C5FD),
     ),
     navigationBarTheme: NavigationBarThemeData(
-      elevation: 2,
-      backgroundColor: cardBackground,
-      indicatorColor: colorScheme.primary.withValues(alpha: 0.16),
+      elevation: 8,
+      backgroundColor: AppColors.brandBlueDark,
+      indicatorColor: Colors.white.withValues(alpha: 0.15),
       indicatorShape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
-      height: 70,
+      height: 72,
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return const IconThemeData(color: Colors.white, size: 26);
+        }
+        return IconThemeData(
+          color: Colors.white.withValues(alpha: 0.65),
+          size: 24,
+        );
+      }),
       labelTextStyle: WidgetStateProperty.resolveWith(
         (states) => GoogleFonts.inter(
           fontSize: 12,
@@ -343,14 +356,24 @@ ThemeData buildParentTheme() {
               ? FontWeight.w700
               : FontWeight.w500,
           color: states.contains(WidgetState.selected)
-              ? colorScheme.primary
-              : colorScheme.onSurfaceVariant,
+              ? Colors.white
+              : Colors.white.withValues(alpha: 0.65),
         ),
       ),
     ),
+    badgeTheme: BadgeThemeData(
+      backgroundColor: AppColors.attendanceLow,
+      textColor: Colors.white,
+      smallSize: 10,
+      largeSize: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      textStyle: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700),
+    ),
     chipTheme: ChipThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      side: BorderSide(color: colorScheme.outlineVariant.withValues(alpha: 0.6)),
+      side: BorderSide(
+        color: colorScheme.outlineVariant.withValues(alpha: 0.6),
+      ),
       backgroundColor: sectionTint,
       selectedColor: colorScheme.primary.withValues(alpha: 0.14),
       labelStyle: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),

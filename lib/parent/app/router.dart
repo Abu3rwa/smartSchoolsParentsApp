@@ -12,7 +12,6 @@ import '../features/auth/application/parent_session_controller.dart';
 import '../features/auth/presentation/parent_login_page.dart';
 import '../features/calendar/presentation/calendar_page.dart';
 import '../features/dashboard/application/parent_dashboard_notifier.dart';
-import '../features/debug/presentation/device_tokens_debug_page.dart';
 import '../features/home/parent_home_page.dart';
 import '../features/messages/application/parent_messages_notifier.dart';
 import '../features/messages/presentation/message_thread_page.dart';
@@ -97,10 +96,6 @@ GoRouter buildParentRouter(ParentSessionController sessionController) {
           GoRoute(
             path: '/dashboard',
             builder: (context, state) => const ParentHomePage(),
-          ),
-          GoRoute(
-            path: '/debug/devices',
-            builder: (context, state) => const DeviceTokensDebugPage(),
           ),
           GoRoute(
             path: '/academics',
@@ -374,7 +369,11 @@ class _ParentShellState extends State<_ParentShell>
   }) {
     final label = _badgeLabelForCount(count);
     if (label.isEmpty) return icon;
-    return Badge(label: Text(label), child: icon);
+    return Badge(
+      label: Text(label),
+      offset: const Offset(4, -4),
+      child: icon,
+    );
   }
 
   @override
@@ -498,57 +497,83 @@ class _ParentShellState extends State<_ParentShell>
               label: const Text('New Request'),
             )
           : null,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: index,
-        onDestinationSelected: (selectedIndex) {
-          HapticFeedback.selectionClick();
-          if (selectedIndex == index) return;
-          _navigateFromIndex(context, selectedIndex);
-        },
-        destinations: [
-          const NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Dashboard',
-            tooltip: 'Dashboard',
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              AppColors.brandBlueDark,
+              AppColors.brandBlue,
+            ],
+            stops: [0.0, 1.0],
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.fact_check_outlined),
-            selectedIcon: Icon(Icons.fact_check),
-            label: 'Requests',
-            tooltip: 'Attendance Requests',
-          ),
-          NavigationDestination(
-            icon: _badgeIcon(
-              count: unreadAlerts,
-              icon: const Icon(Icons.notifications_outlined),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.brandBlueDark.withValues(alpha: 0.15),
+              blurRadius: 8,
+              offset: const Offset(0, -4),
             ),
-            selectedIcon: _badgeIcon(
-              count: unreadAlerts,
-              icon: const Icon(Icons.notifications),
-            ),
-            label: 'Updates',
-            tooltip: 'Updates',
+          ],
+        ),
+        child: NavigationBarTheme(
+          data: NavigationBarTheme.of(context).copyWith(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
           ),
-          NavigationDestination(
-            icon: _badgeIcon(
-              count: unreadMessages,
-              icon: const Icon(Icons.chat_bubble_outline_rounded),
-            ),
-            selectedIcon: _badgeIcon(
-              count: unreadMessages,
-              icon: const Icon(Icons.chat_bubble_rounded),
-            ),
-            label: 'Messages',
-            tooltip: 'Messages',
+          child: NavigationBar(
+            selectedIndex: index,
+            onDestinationSelected: (selectedIndex) {
+              HapticFeedback.selectionClick();
+              if (selectedIndex == index) return;
+              _navigateFromIndex(context, selectedIndex);
+            },
+            destinations: [
+              const NavigationDestination(
+                icon: Icon(Icons.home_outlined),
+                selectedIcon: Icon(Icons.home),
+                label: 'Dashboard',
+                tooltip: 'Dashboard',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.fact_check_outlined),
+                selectedIcon: Icon(Icons.fact_check),
+                label: 'Requests',
+                tooltip: 'Attendance Requests',
+              ),
+              NavigationDestination(
+                icon: _badgeIcon(
+                  count: unreadAlerts,
+                  icon: const Icon(Icons.notifications_outlined),
+                ),
+                selectedIcon: _badgeIcon(
+                  count: unreadAlerts,
+                  icon: const Icon(Icons.notifications),
+                ),
+                label: 'Updates',
+                tooltip: 'Updates',
+              ),
+              NavigationDestination(
+                icon: _badgeIcon(
+                  count: unreadMessages,
+                  icon: const Icon(Icons.chat_bubble_outline_rounded),
+                ),
+                selectedIcon: _badgeIcon(
+                  count: unreadMessages,
+                  icon: const Icon(Icons.chat_bubble_rounded),
+                ),
+                label: 'Messages',
+                tooltip: 'Messages',
+              ),
+              const NavigationDestination(
+                icon: Icon(Icons.person_outline_rounded),
+                selectedIcon: Icon(Icons.person_rounded),
+                label: 'Profile',
+                tooltip: 'Profile',
+              ),
+            ],
           ),
-          const NavigationDestination(
-            icon: Icon(Icons.person_outline_rounded),
-            selectedIcon: Icon(Icons.person_rounded),
-            label: 'Profile',
-            tooltip: 'Profile',
-          ),
-        ],
+        ),
       ),
     );
   }

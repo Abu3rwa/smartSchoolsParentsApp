@@ -1,4 +1,5 @@
 import java.util.Properties
+import org.gradle.api.GradleException
 
 plugins {
     id("com.android.application")
@@ -46,6 +47,26 @@ val enableMinifyInRelease =
         .orElse(false)
         .get()
 
+val requireReleaseSigning =
+    providers.gradleProperty("REQUIRE_RELEASE_SIGNING")
+        .map(String::toBoolean)
+        .orElse(false)
+        .get()
+
+val enableAbiSplits =
+    providers.gradleProperty("ENABLE_ABI_SPLITS")
+        .map(String::toBoolean)
+        .orElse(false)
+        .get()
+
+val releaseAbiFilters =
+    providers.gradleProperty("ABI_FILTERS")
+        .orElse("arm64-v8a,armeabi-v7a,x86_64")
+        .get()
+        .split(",")
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+
 android {
     namespace = "com.example.mobile"
     compileSdk = flutter.compileSdkVersion
@@ -81,6 +102,13 @@ android {
 
     buildTypes {
         release {
+            if (requireReleaseSigning && !hasReleaseSigningConfig) {
+                throw GradleException(
+                    "REQUIRE_RELEASE_SIGNING=true but android/key.properties is missing " +
+                        "or incomplete. Provide storeFile/storePassword/keyAlias/keyPassword."
+                )
+            }
+
             signingConfig = if (hasReleaseSigningConfig) {
                 signingConfigs.getByName("release")
             } else {
@@ -97,6 +125,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+
+    splits {
+        abi {
+            isEnable = enableAbiSplits
+            reset()
+            releaseAbiFilters.forEach { include(it) }
+            isUniversalApk = false
         }
     }
 }
